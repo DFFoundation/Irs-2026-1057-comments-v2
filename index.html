@@ -1,0 +1,1969 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Comment Browser: PRWORA and Refundable Tax Credits Rule</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{
+  --paper:#faf9f7; --panel:#ffffff; --ink:#17211f; --ink-2:#3b4a47;
+  --muted:#5a6a73; --dim:#6d7b86;
+  --rule:#e2e6e5; --rail-bg:#f4f7f7; --rail-line:#dbe3e5;
+  --verdigris:#26695c; --verdigris-soft:#eaf1ef;
+  --brass:#8a6a16; --brass-soft:#f6f1e2;
+  --slate:#41577a; --slate-soft:#eceff5;
+  --oppose:#2f6f3f; --support:#93323c; --neutralc:#6b7780; --mixed:#8a6a16;
+  --fig-inner:#e2ece8; --fig-inner-line:#cfdedb;
+  --c-sub:#26695c; --bg-sub:#e8f1ee;
+  --c-sec:#35796b; --bg-sec:#edf4f2;
+  --c-attr:#1b5346; --bg-attr:#e2edea;
+  --c-prov:#8a6a16; --bg-prov:#f6f1e1;
+  --c-arg:#9c7d2c; --bg-arg:#f8f4e9;
+  --c-asks:#6e5310; --bg-asks:#f1ecda;
+  --c-pos:#48596b; --bg-pos:#eceff3;
+  --c-fa:#5c6d7b; --bg-fa:#f0f3f5;
+  --c-ev:#3a4a58; --bg-ev:#e7ebef;
+  --shadow:0 1px 2px rgba(23,33,31,.05), 0 10px 28px -20px rgba(23,33,31,.4);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --serif:Georgia,"Times New Roman",serif;
+  --ui:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --maxw:1240px;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#111817; --panel:#18211f; --ink:#e8edeb; --ink-2:#b8c4c1;
+  --muted:#93a3a0; --dim:#98a6a4;
+  --rule:#27332f; --rail-bg:#141d1b; --rail-line:#2a3633;
+  --verdigris:#6fbfa9; --verdigris-soft:#16241f;
+  --brass:#cda748; --brass-soft:#241f13;
+  --slate:#8ea6cc; --slate-soft:#181e28;
+  --oppose:#7cc08c; --support:#e08e97; --neutralc:#9aa7a4; --mixed:#cda748;
+  --fig-inner:#1e2c27; --fig-inner-line:#2b3f38;
+  --c-sub:#6fbfa9; --bg-sub:#16241f;
+  --c-sec:#89cfbc; --bg-sec:#1a2b25;
+  --c-attr:#57a793; --bg-attr:#121f1b;
+  --c-prov:#cda748; --bg-prov:#241f13;
+  --c-arg:#dcbb6b; --bg-arg:#2a2517;
+  --c-asks:#b08e33; --bg-asks:#1e1a10;
+  --c-pos:#93a8bb; --bg-pos:#181e28;
+  --c-fa:#a9bbcc; --bg-fa:#1c232e;
+  --c-ev:#7c91a5; --bg-ev:#141a22;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -20px rgba(0,0,0,.8);
+}}
+:root[data-theme="dark"]{
+  --paper:#111817; --panel:#18211f; --ink:#e8edeb; --ink-2:#b8c4c1;
+  --muted:#93a3a0; --dim:#98a6a4;
+  --rule:#27332f; --rail-bg:#141d1b; --rail-line:#2a3633;
+  --verdigris:#6fbfa9; --verdigris-soft:#16241f;
+  --brass:#cda748; --brass-soft:#241f13;
+  --slate:#8ea6cc; --slate-soft:#181e28;
+  --oppose:#7cc08c; --support:#e08e97; --neutralc:#9aa7a4; --mixed:#cda748;
+  --fig-inner:#1e2c27; --fig-inner-line:#2b3f38;
+  --c-sub:#6fbfa9; --bg-sub:#16241f;
+  --c-sec:#89cfbc; --bg-sec:#1a2b25;
+  --c-attr:#57a793; --bg-attr:#121f1b;
+  --c-prov:#cda748; --bg-prov:#241f13;
+  --c-arg:#dcbb6b; --bg-arg:#2a2517;
+  --c-asks:#b08e33; --bg-asks:#1e1a10;
+  --c-pos:#93a8bb; --bg-pos:#181e28;
+  --c-fa:#a9bbcc; --bg-fa:#1c232e;
+  --c-ev:#7c91a5; --bg-ev:#141a22;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -20px rgba(0,0,0,.8);
+}
+/* one hue per tag category; components read --fc / --fbg */
+[data-f="sub"]{--fc:var(--c-sub);--fbg:var(--bg-sub)}
+[data-f="sec"]{--fc:var(--c-sec);--fbg:var(--bg-sec)}
+[data-f="attr"]{--fc:var(--c-attr);--fbg:var(--bg-attr)}
+[data-f="pos"]{--fc:var(--c-pos);--fbg:var(--bg-pos)}
+[data-f="prov"]{--fc:var(--c-prov);--fbg:var(--bg-prov)}
+[data-f="arg"]{--fc:var(--c-arg);--fbg:var(--bg-arg)}
+[data-f="asks"]{--fc:var(--c-asks);--fbg:var(--bg-asks)}
+[data-f="fa"]{--fc:var(--c-fa);--fbg:var(--bg-fa)}
+[data-f="ev"]{--fc:var(--c-ev);--fbg:var(--bg-ev)}
+.fdot{width:8px;height:8px;border-radius:2px;background:var(--fc,var(--dim));flex:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:400 16px/1.6 var(--ui);-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(1rem,3.5vw,2.2rem)}
+.topline{display:flex;justify-content:space-between;align-items:baseline;gap:.9rem;
+  flex-wrap:wrap;margin-bottom:.9rem}
+.topline .cap{color:var(--verdigris)}
+.proposal{font:500 .85rem/1 var(--ui);display:inline-flex;align-items:center;gap:.4rem;
+  text-decoration:none;color:var(--verdigris);border-bottom:1px solid var(--rail-line);
+  padding-bottom:2px;white-space:nowrap}
+.proposal:hover{border-bottom-color:var(--verdigris)}
+.proposal svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+.rulelinks{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:.15rem;white-space:nowrap}
+.figures{display:flex;gap:.9rem;margin-top:1.6rem;flex-wrap:wrap}
+.fig-col{flex:1 1 190px;padding:.75rem 1rem .95rem 0}
+.fig-box{flex:2 1 360px;background:var(--verdigris-soft);border-radius:3px;
+  padding:.75rem 1.05rem .95rem}
+.fig-hair{border-bottom:1px solid var(--rule);margin:.62rem 0 .85rem}
+.fig-box .fig-hair{border-bottom-color:var(--fig-inner-line)}
+.fig-pair{display:flex;gap:1.2rem;flex-wrap:wrap}
+.fig-pair>div{flex:1 1 140px}
+.fig{display:block;font-family:var(--mono);font-size:1.6rem;line-height:1;
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--ink)}
+.fig.dim{color:var(--muted)}
+.fig.accent{color:var(--verdigris);font-weight:700}
+.fig-label{display:block;font:500 .76rem/1.4 var(--ui);color:var(--muted);
+  margin-top:.44rem;max-width:20ch}
+.fig-label.accent{color:var(--verdigris);font-weight:640}
+.fignote{margin:1.5rem 0 0;padding-top:.9rem;border-top:1px solid var(--rule);
+  font:400 .875rem/1.65 var(--ui);color:var(--ink-2);max-width:92ch}
+.fignote b{font-weight:700;color:var(--ink)}
+.fignote a{font-weight:640;color:var(--verdigris)}
+.mode{display:flex;border:1px solid var(--rail-line);border-radius:3px;overflow:hidden;flex:none}
+.mode button{border:0;background:var(--paper);color:var(--muted);cursor:pointer;
+  padding:.55rem .7rem;font:600 .8rem/1 var(--ui)}
+.mode button+button{border-left:1px solid var(--rail-line)}
+.mode button[aria-pressed="true"]{background:var(--verdigris);color:var(--panel)}
+.shint{font:500 .79rem/1.5 var(--ui);color:var(--muted);margin-top:.55rem}
+.snip{margin-top:.55rem;padding:.5rem .65rem;border-radius:2px;background:var(--rail-bg);
+  border-left:2px solid var(--verdigris);font:400 .84rem/1.6 var(--ui);color:var(--ink-2)}
+.snip mark{background:var(--brass-soft);color:var(--brass);font-weight:660;
+  padding:.05rem .12rem;border-radius:2px}
+.hits{font:500 .73rem/1 var(--mono);color:var(--verdigris);margin-left:.4rem}
+
+/* ---------- record entries ---------- */
+.entry{background:var(--panel);border:1px solid var(--rule);border-radius:3px;margin-bottom:.55rem}
+.entry[open]{border-color:var(--rail-line);box-shadow:var(--shadow)}
+.ehead{list-style:none;cursor:pointer;display:flex;gap:.75rem;padding:.8rem .95rem;align-items:flex-start}
+.ehead::-webkit-details-marker{display:none}
+.ehead:hover{background:var(--rail-bg)}
+.stripe{width:3px;align-self:stretch;border-radius:2px;background:var(--rule);flex:none}
+.entry[data-pos="Oppose"] .stripe{background:var(--oppose)}
+.entry[data-pos="Support"] .stripe{background:var(--support)}
+.entry[data-pos="Mixed"] .stripe{background:var(--mixed)}
+.entry[data-pos="Neutral"] .stripe{background:var(--neutralc)}
+.emain{flex:1;min-width:0}
+.org{display:block;font:600 1.08rem/1.4 var(--serif);color:var(--ink)}
+.org.unnamed{color:var(--muted);font-style:italic;font-weight:500}
+.erow{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .55rem;margin-top:.28rem;
+  font:500 .84rem/1.55 var(--ui);color:var(--muted)}
+.erow .mono{font-variant-numeric:tabular-nums}
+.bull{width:3px;height:3px;border-radius:50%;background:var(--dim);display:inline-block}
+.runs{display:flex;flex-wrap:wrap;gap:.3rem .5rem;margin-top:.5rem}
+.run{display:inline-flex;align-items:center;gap:.25rem;flex-wrap:wrap}
+.runlabel{font:500 .69rem/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;
+  color:var(--fc,var(--muted));margin-right:.15rem}
+.tg{border-radius:2px;padding:.2rem .45rem;font:600 .775rem/1.4 var(--ui);
+  background:var(--fbg,var(--rail-bg));color:var(--fc,var(--muted));border:1px solid transparent}
+.tg.hit{outline:1.5px solid currentColor}
+.tg-more{background:none;color:var(--muted);border-color:var(--rail-line)}
+.easide{display:flex;align-items:center;gap:.6rem;flex:none;padding-top:.1rem}
+.pagepill{font:500 .73rem/1 var(--mono);color:var(--muted);white-space:nowrap;
+  border:1px solid var(--rail-line);border-radius:2px;padding:.24rem .4rem}
+.chev{width:16px;height:16px;stroke:var(--dim);fill:none;stroke-width:2;transition:transform .18s}
+.entry[open] .chev{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+.ebody{padding:.2rem 1rem 1rem 1.75rem;border-top:1px solid var(--rule)}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.9rem 1.4rem;
+  margin:.9rem 0 1rem}
+.group h4{margin:0 0 .4rem;font:500 .71rem/1.4 var(--mono);letter-spacing:.08em;
+  text-transform:uppercase;color:var(--fc,var(--muted))}
+.taglist{display:flex;flex-wrap:wrap;gap:.28rem}
+.facts{display:flex;flex-wrap:wrap;gap:.35rem 1.3rem;list-style:none;padding:0;margin:0 0 .95rem;
+  font:500 .86rem/1.55 var(--ui);color:var(--muted)}
+.facts b{color:var(--ink-2);font-weight:660}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.btn{display:inline-flex;align-items:center;gap:.35rem;text-decoration:none;border-radius:3px;
+  padding:.45rem .7rem;font:640 .82rem/1 var(--ui);border:1px solid var(--rail-line);
+  background:var(--panel);color:var(--ink-2)}
+.btn:hover{background:var(--rail-bg);color:var(--ink)}
+.btn.primary{background:var(--verdigris);border-color:var(--verdigris);color:var(--panel)}
+.btn.primary:hover{opacity:.9;color:var(--panel)}
+.fulltext{margin-top:.9rem;border-top:1px solid var(--rule);padding-top:.7rem}
+.fulltext>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem;
+  font:640 .82rem/1 var(--ui);color:var(--verdigris)}
+.fulltext>summary::-webkit-details-marker{display:none}
+.tick{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .18s}
+.fulltext[open] .tick{transform:rotate(90deg)}
+.body-text{margin-top:.7rem;max-height:28rem;overflow-y:auto;white-space:pre-wrap;
+  font:400 .92rem/1.75 var(--ui);color:var(--ink-2);background:var(--rail-bg);
+  border:1px solid var(--rail-line);border-radius:2px;padding:1rem 1.1rem;
+  max-width:74ch;text-wrap:pretty}
+.body-text mark{background:var(--brass-soft);color:var(--brass);font-weight:660}
+
+.num{font-variant-numeric:tabular-nums}
+.cap{font:500 .68rem/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted)}
+h1{font-family:var(--serif);font-weight:600;
+   font-size:clamp(1.7rem,3.6vw,2.05rem);line-height:1.12;letter-spacing:-.012em;
+   margin:0;max-width:26ch;text-wrap:balance}
+p{margin:0}
+a{color:var(--verdigris)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--verdigris);outline-offset:2px;border-radius:2px}
+
+/* ---------- masthead: scope first, provenance demoted ---------- */
+header{background:var(--panel);border-bottom:1px solid var(--rule);
+  padding:clamp(1.5rem,3.6vw,2.4rem) 0 1.5rem}
+.scope{font-size:1.02rem;line-height:1.5;color:var(--verdigris);
+  margin:.45rem 0 0;max-width:70ch}
+.scope b{font-weight:660;color:var(--ink)}
+.def{border:0;background:none;padding:0;cursor:help;font:inherit;color:inherit;
+  font-weight:660;border-bottom:1.5px dotted var(--verdigris)}
+.def:hover{background:var(--verdigris-soft)}
+.prov{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;margin-top:1rem;
+  font:500 .82rem/1.5 var(--ui);color:var(--muted)}
+.prov b{font-weight:660;color:var(--ink-2)}
+
+/* ---------- popover ---------- */
+.pop{position:fixed;inset:0;display:none;place-items:center;padding:1.2rem;
+  background:rgba(15,22,20,.45);z-index:60}
+.pop[open]{display:grid}
+.popbox{background:var(--panel);border:1px solid var(--rule);border-radius:4px;
+  max-width:46ch;padding:1.3rem 1.4rem;box-shadow:var(--shadow)}
+.popbox h3{margin:.35rem 0 .5rem;font:600 1.1rem/1.3 var(--serif)}
+.popbox p{font-size:.92rem;line-height:1.6;color:var(--ink-2)}
+.popbox button{margin-top:1.1rem;border:1px solid var(--rule);background:var(--rail-bg);
+  border-radius:3px;padding:.4rem .8rem;font:600 .82rem/1 var(--ui);cursor:pointer}
+
+/* ---------- search toolbar ---------- */
+.tools{position:sticky;top:0;z-index:40;background:var(--panel);
+  border-bottom:1px solid var(--rule);padding:.85rem 0;box-shadow:var(--shadow)}
+.searchrow{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.sbox{flex:1 1 22rem;min-width:15rem;position:relative;display:flex;align-items:center}
+.sbox svg{position:absolute;left:.7rem;width:16px;height:16px;color:var(--dim);pointer-events:none}
+.sbox input{width:100%;padding:.62rem .8rem .62rem 2.2rem;border-radius:3px;
+  border:1px solid var(--rail-line);background:var(--paper);color:var(--ink);
+  font:400 .95rem/1.3 var(--ui)}
+.sbox input::placeholder{color:var(--dim)}
+.count{font:500 .92rem/1 var(--mono);white-space:nowrap;font-variant-numeric:tabular-nums}
+.count span{color:var(--muted);font-weight:500}
+.clearall{border:1px solid var(--rail-line);background:var(--paper);border-radius:3px;
+  padding:.5rem .75rem;font:600 .82rem/1 var(--ui);cursor:pointer;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.65rem}
+.chips:empty{display:none}
+.chip{display:inline-flex;align-items:center;gap:.4rem;border-radius:2px;cursor:pointer;
+  padding:.28rem .5rem .28rem .55rem;font:600 .78rem/1.2 var(--ui);border:1px solid transparent}
+.chip .x{font-weight:700;opacity:.65}
+.chip:hover .x{opacity:1}
+.chip{background:var(--fbg,var(--rail-bg));color:var(--fc,var(--ink-2));border-color:var(--fc,var(--rail-line))}
+
+/* ---------- layout ---------- */
+.cols{display:grid;grid-template-columns:19.5rem minmax(0,1fr);gap:2rem;
+  align-items:start;padding:1.6rem 0 3rem}
+@media (max-width:900px){.cols{grid-template-columns:1fr}}
+
+/* ---------- rail ---------- */
+.rail{position:sticky;top:5.2rem;max-height:calc(100vh - 6.4rem);overflow-y:auto;
+  padding-right:.3rem}
+@media (max-width:900px){.rail{position:static;max-height:none}}
+.fam{margin-bottom:1.15rem;border:1px solid var(--rail-line);border-radius:3px;
+  background:var(--rail-bg);overflow:hidden}
+.famhead{display:flex;align-items:center;gap:.5rem;padding:.6rem .8rem;
+  border-bottom:1px solid var(--rail-line);border-left:3px solid var(--fam-c);
+  background:var(--fam-bg)}
+.famhead .cap{color:var(--fam-c);letter-spacing:.13em}
+.fam{--fam-c:var(--ink-2);--fam-bg:var(--rail-bg)}
+details.fct{border-top:1px solid var(--rail-line)}
+details.fct:first-of-type{border-top:0}
+details.fct>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.5rem;
+  padding:.55rem .8rem;font:640 .88rem/1.4 var(--ui);color:var(--ink-2)}
+details.fct>summary::-webkit-details-marker{display:none}
+details.fct>summary:hover{background:var(--panel)}
+.tw{margin-left:auto;color:var(--dim);font-size:.72rem;transition:transform .15s}
+details.fct[open] .tw{transform:rotate(90deg)}
+.nsel{background:var(--fc);color:var(--panel);border-radius:99px;
+  padding:.05rem .4rem;font:500 .68rem/1.5 var(--mono)}
+.fbody{padding:.15rem .55rem .6rem}
+.ffilter{width:100%;margin:.1rem 0 .4rem;padding:.32rem .5rem;border-radius:2px;
+  border:1px solid var(--rail-line);background:var(--panel);color:var(--ink);
+  font:400 .8rem/1.3 var(--ui)}
+.opt{display:flex;align-items:center;gap:.5rem;width:100%;text-align:left;cursor:pointer;
+  border:0;background:none;border-radius:2px;padding:.3rem .3rem;
+  font:500 .865rem/1.45 var(--ui);color:var(--ink-2)}
+.opt:hover{background:var(--panel);color:var(--ink)}
+.opt .bx{width:13px;height:13px;flex:none;border:1.5px solid var(--rail-line);border-radius:2px;
+  background:var(--panel);display:grid;place-items:center;font-size:9px;color:var(--panel)}
+.opt[aria-pressed="true"]{color:var(--fc);font-weight:660}
+.opt[aria-pressed="true"] .bx{background:var(--fc);border-color:var(--fc)}
+.opt .lb{flex:1;min-width:0}
+.opt .ct{color:var(--muted);font:500 .78rem/1 var(--mono);font-variant-numeric:tabular-nums}
+.opt[aria-pressed="true"] .ct{color:var(--fc)}
+.more{border:0;background:none;cursor:pointer;padding:.3rem;margin-top:.15rem;
+  font:640 .78rem/1 var(--ui);color:var(--fc)}
+
+/* ---------- results ---------- */
+.note{font:500 .8rem/1.5 var(--ui);color:var(--muted);
+  border-left:2px solid var(--brass);padding-left:.7rem;margin-bottom:1rem}
+.card{border:1px solid var(--rule);border-radius:3px;background:var(--panel);
+  padding:.85rem 1rem;margin-bottom:.6rem}
+.chead{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.chead h3{margin:0;font:660 1rem/1.35 var(--ui);flex:1 1 20ch;min-width:0}
+.pos{border-radius:2px;padding:.14rem .45rem;font:500 .7rem/1.5 var(--mono);
+  letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;border:1px solid}
+.pos.Oppose{color:var(--oppose);border-color:var(--oppose)}
+.pos.Support{color:var(--support);border-color:var(--support)}
+.pos.Mixed{color:var(--mixed);border-color:var(--mixed)}
+.pos.Neutral{color:var(--neutralc);border-color:var(--neutralc)}
+.meta{font:500 .8rem/1.5 var(--ui);color:var(--muted);margin-top:.25rem}
+.tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.55rem}
+.tag{border-radius:2px;padding:.18rem .42rem;font:600 .73rem/1.35 var(--ui);
+  border:1px solid var(--rail-line);background:var(--rail-bg);color:var(--muted)}
+.tag.on{outline:1.5px solid currentColor}
+.empty{border:1px dashed var(--rule);border-radius:3px;padding:2rem 1rem;text-align:center;
+  color:var(--muted);font-size:.92rem}
+
+/* ---------- methodology ---------- */
+.prose{max-width:76ch;margin-bottom:2.1rem}
+.prose h3{margin:1.35rem 0 .45rem;font:600 1.04rem/1.3 var(--serif);color:var(--ink)}
+.prose h3:first-child{margin-top:0}
+.prose p{font:400 .92rem/1.8 var(--ui);color:var(--ink-2);margin:0 0 .8rem;text-wrap:pretty}
+.prose b{font-weight:660;color:var(--ink)}
+.prose code{font:500 .84em var(--mono);background:var(--rail-bg);border:1px solid var(--rail-line);border-radius:2px;padding:.05rem .28rem}
+#method{border-top:1px solid var(--rule);background:var(--paper);padding:2rem 0 3rem}
+.methodwrap{border:1px solid var(--rule);border-radius:3px;background:var(--panel);
+  overflow:hidden}
+.methodwrap>summary{list-style:none;cursor:pointer;display:flex;align-items:center;
+  gap:.9rem;padding:1rem 1.15rem}
+.methodwrap>summary::-webkit-details-marker{display:none}
+.methodwrap>summary:hover{background:var(--rail-bg)}
+.methodwrap>summary h2{margin:0;font:600 1.2rem/1.25 var(--serif);letter-spacing:-.012em}
+.methodwrap>summary .cap{color:var(--muted)}
+.mw-hint{margin-left:auto;display:flex;align-items:center;gap:.45rem;
+  font:600 .8rem/1 var(--ui);color:var(--verdigris)}
+.methodwrap[open]>summary{border-bottom:1px solid var(--rule)}
+.methodwrap[open] .mw-hint .lbl::after{content:"Hide"}
+.methodwrap:not([open]) .mw-hint .lbl::after{content:"Show"}
+.mchev{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;
+  transition:transform .18s}
+.methodwrap[open] .mchev{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.mchev{transition:none}}
+details.sub{border-top:1px solid var(--rule)}
+details.sub:first-child{border-top:0}
+details.sub>summary{list-style:none;cursor:pointer;display:flex;align-items:center;
+  gap:.55rem;padding:.85rem 1.15rem;font:600 1rem/1.3 var(--serif);color:var(--ink)}
+details.sub>summary::-webkit-details-marker{display:none}
+details.sub>summary:hover{background:var(--rail-bg)}
+.schev{width:13px;height:13px;stroke:var(--dim);fill:none;stroke-width:2.2;
+  transition:transform .18s;flex:none}
+details.sub[open] .schev{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){.schev{transition:none}}
+.sub-body{padding:0 1.15rem 1.2rem}
+#method h2{font:600 1.35rem/1.2 var(--serif);letter-spacing:-.012em;margin:.4rem 0 1.1rem}
+.defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.3rem 2rem}
+.defs h4{margin:0 0 .32rem;font:600 1rem/1.35 var(--serif)}
+.defs p{font-size:.9rem;line-height:1.7;color:var(--ink-2);max-width:52ch;text-wrap:pretty}
+.defs .num{font-weight:660}
+
+.loading[hidden]{display:none}
+.loading{display:inline-flex;align-items:center;gap:.45rem;font:600 .8rem/1 var(--ui);color:var(--brass)}
+.spin{width:11px;height:11px;border:2px solid var(--brass);border-right-color:transparent;
+  border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}}
+.more2{display:block;width:100%;margin-top:.8rem;padding:.65rem;cursor:pointer;
+  border:1px solid var(--rail-line);background:var(--panel);color:var(--ink-2);
+  border-radius:3px;font:640 .85rem/1 var(--ui)}
+.more2:hover{background:var(--rail-bg);color:var(--ink)}
+.perf{font:500 .77rem/1.5 var(--mono);color:var(--dim);margin-top:.4rem}
+/* --- Democracy Forward mark on the docket line (matches the EEOC browser) --- */
+.brandline{display:inline-flex;align-items:center;gap:.5rem}
+.dfmark{width:16px;height:16px;border-radius:2px;opacity:.75;flex:none;display:block}
+/* ==================================================================
+   DF BLUE -- accent only, sans labels
+   The accent moves off verdigris green onto #1E3A6E, the blue the DF
+   regulatory tracker uses for text on white (9:1), and the Commenter
+   attributes family comes with it. Deliberately NOT recoloured: the
+   other eight tag families and the position stripes. They
+   are what keeps the grid readable, and taking Oppose to blue also
+   left Oppose/Support reading blue-vs-red.
+   The DF mark stays as it is on the live dashboard: the 16px avatar
+   on the eyebrow line.
+   ================================================================== */
+:root{
+  --verdigris:#1E3A6E; --verdigris-soft:#E8EDF8;
+  --fig-inner:#E8EDF8; --fig-inner-line:#CFDAEE;
+  /* Commenter attributes joins the accent. It takes the accent blue
+     itself rather than a near-miss, since the slate families (position,
+     funding agency, evidence) already occupy the muted blue-greys and a
+     third blue-grey would not read as a separate family. */
+  --c-attr:#1E3A6E; --bg-attr:#E8EDF8;
+  /* Position: Oppose takes steel rather than the accent navy, so position
+     stays a separate dimension from anything interactive. Support moves
+     off red onto the tracker's amber -- blue-vs-red read partisan, and
+     reversed at that, since it is the opposition that would have been
+     blue. Both drive the card's left stripe and its top-right pill. */
+  --oppose:#2E5C8A; --support:#B45309;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --verdigris:#8FB3E8; --verdigris-soft:#16203A;
+  --fig-inner:#16203A; --fig-inner-line:#28375C;
+  --c-attr:#8FB3E8; --bg-attr:#16203A;
+  --oppose:#7CA3D4; --support:#E9A45C;
+}}
+:root[data-theme="dark"]{
+  --verdigris:#8FB3E8; --verdigris-soft:#16203A;
+  --fig-inner:#16203A; --fig-inner-line:#28375C;
+  --c-attr:#8FB3E8; --bg-attr:#16203A;
+  --oppose:#7CA3D4; --support:#E9A45C;
+}
+
+/* --- labels and figures off the typewriter face -------------------
+   The mono was doing two jobs: tabular alignment on the numbers and a
+   smallcaps texture on the labels. font-variant-numeric covers the
+   first, so the face was only carrying the second. Repointing the
+   token catches every use; real code keeps a real monospace. Sans
+   reads lighter and wider, so labels take a weight up and lose some
+   tracking. ------------------------------------------------------- */
+:root{ --mono:var(--ui) }
+.prose code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.cap{font-weight:600;letter-spacing:.09em}
+.runlabel{font-weight:600;letter-spacing:.075em}
+.group h4{font-weight:600;letter-spacing:.075em}
+.fig{font-weight:700;letter-spacing:-.015em}
+.count,.pagepill,.hits,.opt .ct,.perf{font-weight:600}
+.count,.opt .ct{font-variant-numeric:tabular-nums}
+
+/* --- position moves to the card's top right ----------------------- */
+.easide .pos{font-size:.68rem;letter-spacing:.07em;font-weight:600;
+  padding:.24rem .5rem;border-radius:2px}
+.easide .pos.Neutral{color:var(--neutralc);border-color:var(--neutralc)}
+
+
+/* --- contact ------------------------------------------------------ */
+.contact{border-top:1px solid var(--rule);margin-top:2.4rem;padding:1.4rem 0 2.8rem}
+.contact p{font:400 .9rem/1.7 var(--ui);color:var(--ink-2);margin:0}
+.contact a{font-weight:640}
+
+/* ==================================================================
+   argument-browser additions. Everything above is the OMB-2026-0034
+   browser's stylesheet, carried over unchanged; what follows only adds
+   the pieces this docket needs (argument views,
+   document pop-up) and one token change, noted below.
+   ================================================================== */
+
+/* Position is an ordered scale (Oppose ... Support), so its bars are a
+   diverging pair with a neutral grey midpoint. Mixed therefore leaves
+   brass, which sat 2-9 dE from the amber Support pole and could not be
+   told apart under deuteranopia. Neutral or technical takes a lighter
+   grey step. Badges keep readable text greys. */
+:root{--mixed:#6b7780;--neutral-bar:#b3bcc0;
+  --gap-bg:#fbf7ec;--gap-line:#d9c99a;--proto-bg:#f6f1e2;--proto-line:#e3d6ac}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --mixed:#8b9794;--neutral-bar:#4f5b58;
+  --gap-bg:#1d1a12;--gap-line:#4a3f22;--proto-bg:#241f13;--proto-line:#4a3f22;
+}}
+:root[data-theme="dark"]{
+  --mixed:#8b9794;--neutral-bar:#4f5b58;
+  --gap-bg:#1d1a12;--gap-line:#4a3f22;--proto-bg:#241f13;--proto-line:#4a3f22;
+}
+.entry[data-pos="Neutral"] .stripe{background:var(--neutral-bar)}
+
+body{overflow-x:clip}
+.cols>.rail,.cols>main{min-width:0}
+.opt .lb{overflow-wrap:anywhere}
+.tools{top:var(--proto-h,0px)}
+@media (max-width:900px){.tools{position:static;box-shadow:none}}
+.rail{top:calc(var(--proto-h,0px) + var(--tools-h,4.6rem) + 1rem);
+  max-height:calc(100vh - var(--proto-h,0px) - var(--tools-h,4.6rem) - 2rem)}
+@media (max-width:900px){.rail{top:auto;max-height:none}}
+.viewsw button{padding:.55rem .8rem}
+.csvbtn{border:1px solid var(--rail-line);background:var(--paper);border-radius:3px;
+  padding:.5rem .75rem;font:600 .82rem/1 var(--ui);cursor:pointer;color:var(--ink-2);
+  display:inline-flex;align-items:center;gap:.35rem}
+.csvbtn:hover{background:var(--rail-bg);color:var(--ink)}
+.csvbtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+@media (max-width:600px){.sbox{flex-basis:100%;min-width:0}}
+
+/* ---------- rail: argument facet grouped by section ---------- */
+.chips[hidden],.spin[hidden],.rail[hidden]{display:none}
+.cols.norail{grid-template-columns:minmax(0,1fr)}
+.cols.norail>.rail{display:none}
+.cols.navrail{grid-template-columns:15rem minmax(0,1fr)}
+.argnav{padding-top:1rem}
+.argnav .nvh{font:600 .72rem/1.4 var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 .45rem .6rem}
+.argnav .nv{display:grid;grid-template-columns:1.5rem minmax(0,1fr) auto;gap:0 .4rem;align-items:baseline;width:100%;text-align:left;border:0;border-left:2px solid transparent;background:none;padding:.38rem .5rem .38rem .55rem;cursor:pointer;font:500 .82rem/1.35 var(--ui);color:var(--ink-2)}
+.argnav .nv:hover{background:var(--rail-bg);color:var(--ink)}
+.argnav .nv[aria-pressed="true"]{border-left-color:var(--verdigris);background:var(--rail-bg);color:var(--ink);font-weight:600}
+.argnav .nc{font-weight:700;font-size:.74rem;color:var(--muted)}
+.argnav .nn{font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.argnav .nv.kid{grid-template-columns:2.4rem minmax(0,1fr) auto;padding-left:1.5rem;font-size:.78rem}
+.argnav .nv.all{grid-template-columns:minmax(0,1fr) auto}
+.argnav .nv.gap{margin-top:.55rem;padding-top:.65rem;border-top:1px solid var(--rail-line)}
+.argnav .nv.gap .nc{color:#b3261e}
+.tdef{margin:.45rem 0 0;max-width:46rem;color:var(--ink-2);font-size:.95rem;line-height:1.55}
+.tunits{margin:1.5rem 0 1.8rem}
+.tsub{margin:1rem 0 .5rem}
+.trow{display:grid;grid-template-columns:4.6rem minmax(0,1fr) auto;gap:.15rem .8rem;align-items:baseline;padding:.6rem .85rem;border:1px solid var(--rule);margin-top:-1px;background:var(--panel);text-decoration:none;color:inherit}
+.trow:hover{background:var(--rail-bg)}
+.trow .tc{font:700 .76rem/1.5 var(--ui);color:var(--muted);overflow-wrap:anywhere}
+.trow .tl{font:500 .9rem/1.45 var(--ui);color:var(--ink)}
+.trow .tl .tg{margin-left:.35rem;border:1px solid currentColor;display:inline-block;white-space:nowrap}
+.trow .tn{font:500 .76rem/1.5 var(--ui);color:var(--muted);white-space:nowrap}
+@media (max-width:600px){.trow{grid-template-columns:1fr}.trow .tn{white-space:normal}}
+.tcard{margin-top:.7rem;overflow-wrap:anywhere}
+.tqto{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;margin:.3rem 0 .2rem .85rem;font:500 .74rem/1.4 var(--ui);color:var(--muted)}
+.tqto a{border:1px solid var(--rail-line);border-radius:99px;padding:.1rem .5rem;text-decoration:none;color:var(--ink-2);font-weight:600}
+.tqto a:hover{background:var(--rail-bg)}
+.tqto a.gap{color:#b3261e;border-color:currentColor}
+.tund{margin-top:1.4rem;border-top:1px solid var(--rule);padding-top:.6rem}
+.tund summary{cursor:pointer;list-style:none;display:flex;gap:.45rem;align-items:center;font:600 .92rem/1.4 var(--ui);color:var(--ink);margin-bottom:.6rem}
+.tund summary::-webkit-details-marker{display:none}
+.tund[open] summary .tw{transform:rotate(90deg)}
+.tund .tw{display:inline-block;color:var(--muted)}
+.argnav .nv.una .nl{color:var(--ink-2)}
+.argnav .nv.una .nc{color:#b3261e}
+.vapanel p.rtnote{margin:.1rem 0 .8rem;font:700 .84rem/1.45 var(--ui);color:#b3261e}
+.vapanel p.rtnote span{font-weight:400;color:var(--ink-2)}
+@media (prefers-color-scheme: dark){.vapanel p.rtnote{color:#ff8a80}}
+@media (max-width:900px){.cols.navrail{grid-template-columns:1fr}.cols.navrail>.argnav{display:none}}
+@media (min-width:901px){.cols.navrail .secchips{display:none}}
+.qfoot{padding:0 .95rem .55rem calc(.95rem + 3px + .75rem)}
+.dquotes{margin-top:.9rem;border-top:1px solid var(--rule);padding-top:.5rem}
+.dquotes .qfoot{padding:0}
+.qtog{border:0;background:none;padding:.25rem 0;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;
+  font:640 .8rem/1.2 var(--ui);color:var(--verdigris)}
+.qtog:hover{text-decoration:underline}
+.qtog .car{display:inline-block;font-size:.95rem;line-height:1;transition:transform .15s}
+.qtog[aria-expanded="true"] .car{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.qtog .car{transition:none}}
+.qlist{padding:0 .95rem .95rem calc(.95rem + 3px + .75rem)}
+.qlist[hidden]{display:none}
+.exlab{font-weight:640;color:var(--muted)}
+.argtop{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1.5rem;align-items:start;margin-top:1rem}
+.argtop .vacol{position:sticky;top:7.5rem}
+.argtop .vacol .vapanel{margin:0;max-height:calc(100vh - 11rem);overflow:auto}
+@media (max-width:900px){.argtop{grid-template-columns:1fr}.argtop .vacol{position:static}
+  .argtop .vacol .vapanel{max-height:none}}
+.colh{margin:0 0 .75rem;font:600 1.15rem/1.3 var(--serif);color:var(--ink)}
+.lside:first-of-type h4{margin-top:0}
+.lside h4,.colsub{margin:0 0 .5rem;font:600 .72rem/1.3 var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lside+.lside h4{margin-top:1rem}
+.colsub a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.leads .lnote,.leads .noleads{margin:0 0 .8rem;color:var(--muted);font-size:.85rem;line-height:1.5}
+.lside h4{margin:1rem 0 .5rem;font:600 .72rem/1.3 var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.lead{display:flex;gap:.65rem;background:var(--panel);border:1px solid var(--rule);border-radius:3px;
+  padding:.7rem .8rem;margin-bottom:.55rem;cursor:pointer}
+.lead:hover{border-color:var(--rail-line);box-shadow:var(--shadow)}
+.lrank{flex:none;width:1.35rem;height:1.35rem;border-radius:99px;display:grid;place-items:center;margin-top:.05rem;
+  font:600 .72rem/1 var(--mono);background:var(--rail-bg);color:var(--muted)}
+.lbody{flex:1;min-width:0}
+.lver{display:block;font:640 .88rem/1.35 var(--ui);color:var(--ink);margin-bottom:.3rem}
+.lead blockquote.q{margin:.15rem 0 .2rem;font-size:.86rem;line-height:1.55;
+  display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.lead blockquote.q.open{display:block;-webkit-line-clamp:unset;overflow:visible}
+.qmore{border:0;background:none;padding:0;margin:0 0 .45rem;cursor:pointer;font:600 .76rem/1.4 var(--ui);color:var(--verdigris)}
+.qmore:hover{text-decoration:underline}
+.lwho{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:.85rem}
+.unrev{font:600 .66rem/1 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  border:1px dashed var(--rail-line);border-radius:2px;padding:.2rem .35rem}
+.lalso{margin-top:.35rem;font-size:.82rem;color:var(--muted)}
+.linkish{border:0;background:none;padding:0;color:var(--verdigris);cursor:pointer;font:inherit;text-decoration:underline}
+.lva{margin-top:.6rem;border-left:3px solid var(--rail-line);padding:.1rem 0 .1rem .7rem}
+.lva p{margin:.2rem 0;font-size:.86rem;line-height:1.5}
+.lva.none{border-left-color:#b3261e;background:color-mix(in srgb,#b3261e 7%,transparent);padding:.5rem .75rem;border-radius:0 3px 3px 0}
+.lva.none p:first-of-type{font-weight:700;font-size:.92rem;color:#b3261e}
+.lva.none .cap{color:#b3261e}
+@media (prefers-color-scheme: dark){.lva.none{border-left-color:#ff8a80;background:color-mix(in srgb,#ff8a80 12%,transparent)}.lva.none p:first-of-type,.lva.none .cap{color:#ff8a80}}
+.lva .lvn{color:var(--muted);font-size:.8rem;font-style:italic}
+.lva .lvn .lvl{font-style:normal;font-weight:640;margin-right:.3em}
+.allf{margin-top:1.4rem;border-top:1px solid var(--rule);padding-top:.6rem}
+.allf>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.5rem;padding:.4rem 0;
+  font:600 1rem/1.3 var(--serif);color:var(--ink)}
+.allf>summary::-webkit-details-marker{display:none}
+.allf>summary .tw{font-size:.75rem;color:var(--dim);transition:transform .15s}
+.allf[open]>summary .tw{transform:rotate(90deg)}
+.allf>summary{justify-content:flex-start;text-align:left}
+.allf>summary .tw{margin:0}
+@media (prefers-reduced-motion:reduce){.allf>summary .tw{transition:none}}
+.gloss{margin:0;display:grid;grid-template-columns:minmax(9rem,max-content) 1fr;gap:.45rem 1rem}
+.gloss dt{font:640 .86rem/1.5 var(--ui);color:var(--ink)}
+.gloss dd{margin:0;font:400 .86rem/1.55 var(--ui);color:var(--ink-2)}
+@media (max-width:600px){.gloss{grid-template-columns:1fr}.gloss dd{margin-bottom:.4rem}}
+.vatag{display:inline-block;font:640 .68rem/1.3 var(--ui);letter-spacing:.04em;text-transform:uppercase;
+  color:var(--verdigris);border:1px solid var(--verdigris);border-radius:2px;padding:.12rem .35rem}
+.vaon{margin-top:.55rem;border-left:3px solid var(--verdigris);padding:.15rem 0 .15rem .65rem}
+.vaon p{margin:.3rem 0 0;font:400 .85rem/1.5 var(--ui);color:var(--ink-2)}
+.asect{border-top:1px solid var(--rule)}
+.asect:last-of-type{border-bottom:1px solid var(--rule)}
+.asect>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.75rem;padding:.8rem .2rem}
+.asect>summary::-webkit-details-marker{display:none}
+.asect>summary:hover{background:var(--rail-bg)}
+.asect>summary .tw{font-size:.75rem;color:var(--dim);transition:transform .15s;flex:none}
+.asect[open]>summary .tw{transform:rotate(90deg)}
+.asect .ash{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15rem}
+.asect .ash .cap{color:var(--muted)}
+.asect .at{font:600 1.02rem/1.3 var(--serif);color:var(--ink)}
+.asect .asn{flex:none;font:500 .8rem/1.3 var(--ui);color:var(--muted);white-space:nowrap}
+.asect[open]>summary{border-bottom:1px solid var(--rule)}
+.asect .arows{margin:.4rem 0 1rem}
+.asect.gaphead .ash .cap{color:var(--brass)}
+@media (max-width:600px){.asect>summary{flex-wrap:wrap}.asect .asn{width:100%;padding-left:1.4rem}}
+@media (prefers-reduced-motion:reduce){.asect>summary .tw{transition:none}}
+a.entry.acard{display:block;text-decoration:none;color:inherit}
+.entry.acard .org{font-size:1rem}
+.entry.acard.zero{opacity:.55}
+.entry.acard .chev.side{transform:none}
+.secchips{display:flex;flex-wrap:wrap;gap:.3rem}
+.secchip{border:1px solid var(--rail-line);background:var(--panel);border-radius:99px;padding:.28rem .62rem;cursor:pointer;
+  font:600 .76rem/1 var(--ui);color:var(--ink-2)}
+.secchip[aria-pressed="true"]{background:var(--verdigris);border-color:var(--verdigris);color:var(--panel)}
+.ixtop{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between;margin:1rem 0 .6rem}
+.secdiv{margin:1.3rem 0 .5rem;font:600 .72rem/1.4 var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.secdiv span{color:var(--ink-2)}
+.secdiv.gap span{color:var(--brass)}
+.gapnote p{margin:0 0 .6rem;font:400 .84rem/1.55 var(--ui);color:var(--muted);max-width:78ch}
+.fig-sub{display:block;margin-top:.3rem;font:500 .8rem/1.4 var(--ui);color:var(--muted)}
+.fig-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:700px){.fig-three{grid-template-columns:1fr}}
+.corpus{margin:.7rem 0 0;display:grid;grid-template-columns:max-content 1fr;gap:.3rem 1rem;max-width:62rem}
+.corpus dt{font:600 .72rem/1.9 var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.corpus dd{margin:0;font:400 1rem/1.6 var(--ui);color:var(--ink-2)}
+@media (max-width:600px){.corpus{grid-template-columns:1fr;gap:0}.corpus dd{margin-bottom:.45rem}}
+.figcorp{margin:.55rem 0 0;display:grid;grid-template-columns:max-content 1fr;gap:.25rem .55rem;align-items:baseline}
+.figcorp dt{font:700 .95rem/1.4 var(--ui);color:var(--ink);text-align:right}
+.figcorp dd{margin:0;font:400 .82rem/1.45 var(--ui);color:var(--ink-2)}
+.scope a{color:var(--verdigris);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.fig-wide{flex:1 1 100%}
+.fig-wide .figcorp{grid-template-columns:max-content minmax(0,1fr) max-content minmax(0,1fr);column-gap:.55rem;row-gap:.25rem}
+.fig-wide .figcorp dd{padding-right:1.5rem}
+@media (max-width:800px){.fig-wide .figcorp{grid-template-columns:max-content 1fr}.fig-wide .figcorp dd{padding-right:0}}
+.fig.fig-sm{font-size:1.1rem;margin-top:.5rem}
+.ix-total{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.ix-total .fig-label{margin:0}
+.ix-split{display:flex;gap:3px;height:10px;margin:.85rem 0 .55rem;border-radius:2px;overflow:hidden}
+.ix-split .seg{display:block;min-width:4px}
+.ix-split .seg.org{background:var(--verdigris)}
+.ix-split .seg.ind{background:var(--verdigris);opacity:.45}
+.ix-parts{display:flex;gap:3px}
+.ix-parts{justify-content:space-between}.ix-parts .part{min-width:0;padding-right:.9rem;flex:0 1 auto}#part-ind{text-align:right;padding-right:0}
+.ix-parts .pn{display:block;font:600 .9rem/1.35 var(--ui);color:var(--ink)}
+.ix-parts .pn b{font-weight:700}
+.ix-parts .pd{display:block;margin-top:.15rem;font:400 .8rem/1.45 var(--ui);color:var(--ink-2)}
+@media (max-width:600px){.ix-parts{flex-direction:column;gap:.5rem}.ix-parts .part{flex:none!important}}
+.osub{border-top:1px solid var(--rail-line)}
+.osub:first-child{border-top:0}
+.osub>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.45rem;
+  padding:.45rem .3rem;font:600 .8rem/1.3 var(--ui);color:var(--ink-2)}
+.osub>summary::-webkit-details-marker{display:none}
+.osub>summary:hover{background:var(--panel);color:var(--ink)}
+.osub>summary .tw{font-size:.7rem;color:var(--dim);transition:transform .15s}
+.osub[open]>summary .tw{transform:rotate(90deg)}
+.osub>summary .sn{flex:1;min-width:0}
+.osub>summary .sc{color:var(--muted);font:500 .74rem/1 var(--mono)}
+.osub>summary .nsel{position:static}
+.osub>.opt{padding-left:1.25rem}
+@media (prefers-reduced-motion:reduce){.osub>summary .tw{transition:none}}
+.osect{font:600 .68rem/1.35 var(--ui);letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);margin:.55rem .3rem .15rem}
+.osect:first-child{margin-top:.15rem}
+.opt .oc{font-weight:700;color:var(--fc);margin-right:.25rem}
+
+/* ---------- comment cards ---------- */
+.entry{overflow-wrap:anywhere}
+.entry .ehead{cursor:pointer}
+.orgbtn{border:0;background:none;padding:0;margin:0;text-align:left;cursor:pointer;
+  font:600 1.08rem/1.4 var(--serif);color:var(--ink)}
+.orgbtn:hover{text-decoration:underline;text-decoration-color:var(--rail-line);text-underline-offset:3px}
+a.tg{text-decoration:none;display:inline-block;max-width:100%}
+a.tg:hover{border-color:var(--fc)}
+a.tg .tl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:26ch;font-weight:500}
+.tg .tc{font-weight:700}
+.excerpt{margin-top:.45rem;font:400 .86rem/1.6 var(--ui);color:var(--ink-2);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.excerpt mark,.q mark,.body-text mark{background:var(--brass-soft);color:var(--brass);font-weight:660}
+.pos.None,.pos.stat{color:var(--muted);border-color:var(--rail-line);border-style:dashed}
+.fam-n{font-weight:640;color:var(--ink-2)}
+
+/* ---------- argument index ---------- */
+.ixtop{display:flex;flex-wrap:wrap;gap:.7rem 1.2rem;align-items:center;margin-bottom:.6rem}
+.ixtop .lbl{font:600 .78rem/1 var(--ui);color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font:500 .8rem/1.4 var(--ui);color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:.35rem}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.k-opp{background:var(--oppose)} .k-mix{background:var(--mixed)}
+.k-neu{background:var(--neutral-bar)} .k-sup{background:var(--support)}
+.sect{margin:1.6rem 0 .55rem}
+.sect:first-of-type{margin-top:.9rem}
+.sect h3{margin:.15rem 0 0;font:600 1.08rem/1.3 var(--serif);color:var(--ink)}
+.sect .sn{font:500 .8rem/1.5 var(--ui);color:var(--muted);margin-top:.15rem}
+.gaphead{border-left:3px solid var(--brass);padding:.15rem 0 .15rem .8rem}
+.gaphead .cap{color:var(--brass)}
+.gaphead p{font:400 .87rem/1.65 var(--ui);color:var(--ink-2);max-width:78ch;margin-top:.35rem}
+.arows{border:1px solid var(--rule);border-radius:3px;background:var(--panel)}
+.arows.gapset{border:1px dashed var(--gap-line);background:var(--gap-bg)}
+.arow,.ahdr{display:grid;grid-template-columns:4.2rem minmax(0,1fr) 3.2rem 11.5rem 7.4rem;
+  gap:.3rem 1rem;align-items:center;padding:.62rem .95rem}
+.arow{text-decoration:none;color:var(--ink);border-top:1px solid var(--rule)}
+.arows.gapset .arow{border-top-color:var(--gap-line)}
+.arow:first-child{border-top:0}
+.arow:hover{background:var(--rail-bg)}
+.arows.gapset .arow:hover{background:var(--panel)}
+.ahdr{padding-top:0;padding-bottom:.3rem;font:600 .68rem/1.3 var(--ui);letter-spacing:.07em;
+  text-transform:uppercase;color:var(--muted)}
+.ahdr .r{text-align:right}
+.acode{font:700 .82rem/1.3 var(--ui);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.alabel{font:600 .93rem/1.4 var(--ui);min-width:0;overflow-wrap:anywhere}
+.alabel .gtag{display:inline-block;margin-left:.4rem;font:600 .66rem/1.4 var(--ui);letter-spacing:.06em;
+  text-transform:uppercase;color:var(--brass);border:1px dashed var(--gap-line);border-radius:2px;
+  padding:0 .3rem;vertical-align:1px}
+.acount{font:700 1.02rem/1 var(--ui);text-align:right;font-variant-numeric:tabular-nums}
+.arow.zero{color:var(--dim)}
+.arow.zero .acode,.arow.zero .alabel{color:var(--dim);font-weight:500}
+.arow.zero .acount{color:var(--dim);font-weight:500}
+.track{display:block;width:100%;height:8px}
+.sbar{display:flex;gap:2px;height:8px;min-width:0}
+.sbar span{display:block;height:100%;min-width:2px}
+.sbar span:last-child{border-radius:0 4px 4px 0}
+.sbar .o{background:var(--oppose)} .sbar .m{background:var(--mixed)}
+.sbar .n{background:var(--neutral-bar)} .sbar .s{background:var(--support)}
+.stxt{display:block}
+.stxt,.ktxt{font:500 .74rem/1.4 var(--ui);color:var(--muted);margin-top:.28rem;font-variant-numeric:tabular-nums}
+.ktxt{margin-top:0}
+.ixnote{font:500 .8rem/1.5 var(--ui);color:var(--muted);margin:.2rem 0 0}
+.arows{container-type:inline-size}
+@container (max-width:720px){
+  .ahdr{display:none}
+  .arow{grid-template-columns:3.6rem minmax(0,1fr) auto;
+    grid-template-areas:"code label count" ". split split" ". kind kind";padding:.65rem .8rem}
+  .arow .acode{grid-area:code}.arow .alabel{grid-area:label}.arow .acount{grid-area:count}
+  .arow .asplit{grid-area:split}.arow .akind{grid-area:kind}
+}
+
+/* ---------- argument page ---------- */
+.back{display:inline-flex;align-items:center;gap:.35rem;font:600 .85rem/1 var(--ui);
+  text-decoration:none;color:var(--verdigris)}
+.back:hover{text-decoration:underline}
+.ahead{margin:1rem 0 0}
+.ahead h2{margin:.3rem 0 .25rem;font:600 clamp(1.3rem,3vw,1.6rem)/1.25 var(--serif);
+  letter-spacing:-.01em;overflow-wrap:anywhere}
+.ahead h2 .hc{color:var(--muted);font-weight:500;margin-right:.45rem}
+.vahd{font:500 .92rem/1.55 var(--ui);color:var(--ink-2);max-width:76ch}
+.vahd i{color:var(--ink)}
+.asum{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:center;margin-top:.9rem;
+  font:500 .88rem/1.5 var(--ui);color:var(--ink-2)}
+.asum b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.asum .sbw{flex:0 1 16rem;min-width:9rem}
+.vapanel{border:1px solid var(--rail-line);border-left:3px solid var(--verdigris);
+  background:var(--panel);border-radius:3px;padding:1rem 1.15rem 1.05rem;margin:1.2rem 0 1.5rem}
+.vapanel.gap{border:1px dashed var(--gap-line);border-left:3px solid var(--brass);background:var(--gap-bg)}
+.vapanel .cap{display:block;margin-bottom:.55rem;color:var(--verdigris)}
+.vapanel.gap .cap{color:var(--brass)}
+.vapanel p{font:400 .88rem/1.65 var(--ui);color:var(--ink-2);margin:0 0 .75rem;max-width:78ch;
+  overflow-wrap:anywhere;text-wrap:pretty}
+.vapanel p.vh{font:600 .76rem/1.45 var(--ui);color:var(--muted);letter-spacing:.01em;margin-bottom:.6rem}
+.vamore{border:1px solid var(--rail-line);background:var(--paper);border-radius:3px;cursor:pointer;
+  padding:.42rem .7rem;font:640 .8rem/1 var(--ui);color:var(--verdigris)}
+.vacite{margin-top:.8rem;font:500 .8rem/1.5 var(--ui);color:var(--muted)}
+.vacite a{font-weight:640}
+.fhd{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;margin:0 0 .7rem}
+.fhd h3{margin:0;font:600 1.08rem/1.3 var(--serif)}
+.qcard{cursor:pointer;overflow-wrap:anywhere}
+.qcard:hover{border-color:var(--rail-line);box-shadow:var(--shadow)}
+.qcard .orgbtn{font:660 1rem/1.35 var(--ui)}
+blockquote.q{margin:.6rem 0 0;padding:.5rem .8rem;border-left:2px solid var(--c-arg);
+  background:var(--bg-arg);border-radius:0 2px 2px 0;font:400 .93rem/1.6 var(--serif);color:var(--ink)}
+.noq{margin-top:.5rem;font:500 .82rem/1.5 var(--ui);color:var(--muted);font-style:italic}
+
+/* ---------- document pop-up ---------- */
+.doc{position:fixed;inset:0;display:none;justify-content:center;align-items:flex-start;
+  padding:4vh 1rem;background:rgba(15,22,20,.5);z-index:70;overflow-y:auto;overscroll-behavior:contain}
+.doc[open]{display:flex}
+.docbox{position:relative;width:100%;max-width:52rem;background:var(--panel);border:1px solid var(--rule);
+  border-radius:4px;box-shadow:var(--shadow);padding:1.2rem 1.3rem 1.4rem;overflow-wrap:anywhere}
+.docx{position:absolute;top:.7rem;right:.7rem;border:1px solid var(--rail-line);background:var(--rail-bg);
+  border-radius:3px;padding:.38rem .65rem;font:600 .8rem/1 var(--ui);cursor:pointer;color:var(--ink-2)}
+.docbox h2{margin:.35rem 4.5rem .2rem 0;font:600 1.25rem/1.3 var(--serif)}
+.docbox .pos{display:inline-block;margin-top:.5rem}
+.dsec{margin-top:1.05rem}
+.dsec>h4{margin:0 0 .4rem;font:600 .71rem/1.4 var(--ui);letter-spacing:.075em;text-transform:uppercase;
+  color:var(--fc,var(--muted))}
+.alist{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.alist a{font:640 .86rem/1.4 var(--ui);text-decoration:none}
+.alist a:hover{text-decoration:underline}
+.alist blockquote.q{margin-top:.3rem;font-size:.88rem}
+.cbox{font:400 .92rem/1.7 var(--ui);color:var(--ink-2);white-space:pre-wrap;background:var(--rail-bg);
+  border:1px solid var(--rail-line);border-radius:2px;padding:.75rem .95rem;max-width:74ch}
+.dnote{font:500 .8rem/1.5 var(--ui);color:var(--brass);margin:.4rem 0 0}
+.docbox .body-text{max-width:none;overflow-wrap:anywhere}
+body.noscroll{overflow:hidden}
+
+/* response-type badge, tag and the agency's description of the argument */
+.vapanel .rtype{display:inline-block;margin:.1rem 0 .7rem;padding:.12rem .55rem;border-radius:999px;font-size:.74rem;font-weight:600;border:1px solid currentColor}
+.rt-substantive{color:var(--ink-2)}.rt-adopted{color:#127a52}.rt-conclusory{color:#9a5a00}.rt-none{color:#b3261e}
+.tg.rt-substantive,.tg.rt-adopted,.tg.rt-conclusory,.tg.rt-none{border-color:currentColor}
+.vapanel .vdesc{margin:0 0 .9rem;padding:0 0 .6rem;border-bottom:1px solid var(--line,rgba(0,0,0,.12))}
+.vapanel .vdesc p{font-style:italic}
+@media (prefers-color-scheme: dark){.rt-adopted{color:#5fd3a2}.rt-conclusory{color:#f0b35a}.rt-none{color:#ff8a80}}
+.searchrow .def.srchdef{margin-left:auto;font:500 .74rem/1 var(--ui);color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <div class="topline">
+   <span class="brandline"><img class="dfmark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAFxUExURf///wDengDengizjRojSQDengDfnwDfnwDfnwPMlg9xbRkjShUxUALTmQDfnxkjShgjSwDfnxkjShkjSgDdoQDenhkjShkjSQDdnwDenxkjShkjSwDfngDgoBkiShUjSgDfnw18cgDfnxkjShskSwDfnxkjShojSQDfnxkjShclShkkSgDfnhgkSRkjSgDfnxgiShgjSxwhTBkjShkjSgDfnxkjShkjSgDenxkjSgDfnxkkSxokSwDeoBojSgDfnxkkSgDfnwDenxkiSwDfnxkjSgDenwDfnwDfnwDfnhkjShcxUQDfnwDfnxkjSgDgnxgpTRkjSgDinRkjShkjShkjShkjShkjShgpTQDmowDfnwuMehcvTwmcgBc0UhkjSga1jBY8VQTDkhRMXAHUmhFhZhgrTgqUfQiihAS/kRJUYBBmaQHbnQeqhxVAVxBqagyFdgetiRVFWQLPmBFdZA5zbgDdngenhgW7jhcvUP///9FtvUIAAABadFJOUwA8R0MUcer39P71kwuF/fd0petUJsXdQzXewyRL46oY8f6d8xyU5lDN1DelZ4hjvEorNrOhXYVbpOLRMk5On6c72OZw/Nll7quuy27+gmoi9rsabq2MmnyWExQ6Zl4AAAABYktHRACIBR1IAAAAB3RJTUUH6QwMEiUB8u8lPAAABdpJREFUeNrtnW1bE0cUhrcmgpTtZBsoEGIJERKa8NKmEZDS2hektkAxGFAbYA/hZTWRBgrWln/fDwUaEMLuPjN73Mu59YsXFzqHZO6ceeYkGoZGo9FoNBqNRqPRaJj46BYrkShawO22dj7udHzcaYIFmJ8IUWH7tb4Rs9AKop+KCg9CbNpE8S70SdT9GVMBla0qEVFPL1pBX4LnAdjeISIi6k+iFdz9nKOA3T06ZSCFbuTbg8H//HfTzlkBMVxF99oDL+Dl+fqJhiz0STScCVZFovLKpiayI/BG/iLYAmpVukAuHyoVie06XUKCigLcyLuv6R1G0a4oOhZUBWI/7bxbAI3DPUWGQ0D/E59AK0h9GYyA/rDpSrJfodugkAji5aDWoGvIfY1WkFevItFRp2spwiqKqBfQAbXgPqgic3iyXbGADp1WBQxNmXBPobaAzZbrJ4pPwxv5gcr1/2nTDczAKsp/o66A7SO6kdwsWsG3qo434vgNuaCIHm+M7xQVsH9ArniIdkVmpp1BQM3HG/iAllEiIJtcAqvILHyvQEBVcs0MnLT88KN0Ae2QB/pxFf0kWUB75AlcRZNyBfSXt/XLSFokqkhU3AqoqYK59+iAJl7Z5Bk8aUnKSlrEVpV8gKsoL0lF23XyBZ60dMlQkdjdI58MwD2FDBXtp/2uX4qKHqE//7frju8CJIS+qXtoAX/bBCBBRVhOIf5pEMQ8HPpiSUtHnUBgFZmRNkBArwnmPhz6/uz/AUjj66fYFN5TPPLZAb10JBRAQxOwivwlLZ6OMC17ClhFBT8bWdQaJIl5+HjT66OC4zpJo4ir6LFnAR2QRDphFWW83j+lHZkF4Cry1hWJt5s2SQVXUfIXuSGuV/CZFg8qErUdko6E0Nd1T+EuxPWsIjhpGXOnIrF/QEqAVWS4VNGho6YACaHvAzcd0KZNiojjKvrV7SCcGnrUH2+Em1sk/ywUYBXdsJF335BSivBGXhxsPQhHipGQtCy1qGDdUV0ArqIWoa9QJ6CmpKUL7ymu6+u2GhQAeNJyXVe0vUOBgIe+kTutJ3FVg4e+V4zXXTMIpwQZoS+HgJpUNAf3FBkZt0icoe9s4uLLQa1KgYKP180mZNwisapoye0gnBrgSd/U5OB5BpF2gi8AT1pSGbeDcO/r8eZ00he8ReILfU2jkFiqVCq1I2ICT1ryiYo4rhMb+KTvWJs4IEbg8Trjt0OHs4DYONoULW/EOAugUfTVLMv6AMCboHuBdflwR/SkyLv+LBi5Rzt5nz9DyJtuTMMwrRLr+uFmaLrKWwA6gxDp4V3/Ciwg3g2Avvny6QCvgNBONNq5EV4BGYZhlpkFBAZD5kiDtwD0PNyX410/mkgk+21WA6E3ZalVXoGiFwTm+BFrAfAVzTLv85/WwPXfLdms6wcnJszuHIVcQCes60enhqKjvAKKwwJq8IYoqICmmTsgNMaKlOxSuAXE+wCgkyrD/SesGwB9V1b0GbOAwOsM8znvEQDPUOK8D8AzXEBhDnHN7gVeAaF3ScNFXgGhIa75IsQhrmEY5iJzB4QLiPcIgGYokRneDOIDD3HN6CpzB4SOE6wxC2gu5AJCp/tGsrwCQucrb83zCgjNUJ6s8G4ANMSNrvJmQFnwU4bMcWYBWbCAeI9ga9gGNiPZWJhDXKNv3uEVEJihJFd4XwDgEPch7xEYzlDGS6EWkLHM3QHBR5gSq4HQQbi+HK+A0BA3yTwIh37gaPTFCbOAwA7iOfM1MCqgCd5BuBieofA+AKiACtwZCjiJ+5R7DiXsk7hlsAMK/SRuifcBQAXUO897BIPnUBZ4jwDoJO7vA8wCQidxuUPcMjqJO8TbAaH/A8oI8zX2KJih5HO864czlH7e9aMfFJFifisAHOJO8b6AwYNwi7wCgm+RumYoRjG68Pvs7/7vK1f/u2ffdelbPf+GP7usyzpn7oxyuVwuX/jDZU6/ZCHMWZZlWfA7gjUajUaj0Wg0Go1Gw8S/o4DcH4ZC5eMAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjUtMTItMTJUMTg6Mzc6MDArMDA6MDDq8g3GAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDI1LTEyLTEyVDE4OjM3OjAwKzAwOjAwm6+1egAAACh0RVh0ZGF0ZTp0aW1lc3RhbXAAMjAyNS0xMi0xMlQxODozNzowMSswMDowMGrNnxEAAAAASUVORK5CYII=" alt="Democracy Forward"><span class="cap">Docket IRS-2026-1057 &middot; RIN 1545-BS06</span></span>
+   <span class="rulelinks">
+    <a class="proposal" href="https://www.federalregister.gov/documents/2026/08/20/2026-16985" target="_blank" rel="noopener" title="91 FR 53812, 20 August 2026 (REG-119882-25)">Proposed rule <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a>
+    <span class="sep" aria-hidden="true" style="color:var(--muted);margin:0 .35rem">&middot;</span>
+    <a class="proposal" id="rulelink" href="https://www.federalregister.gov/d/2026-26208" target="_blank" rel="noopener" title="91 FR 85190, 23 December 2026">Final rule <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a>
+   </span>
+  </div>
+  <h1>Comment Browser: PRWORA and Refundable Tax Credits Rule</h1>
+  <p class="scope">A searchable index of
+   <button class="def" data-t="Comment letter" data-d="A document attached to a comment on regulations.gov, by an organization (53) or an individual (19). Only attached documents are indexed and searchable; the text typed into regulations.gov&rsquo;s comment box is not.">comment letters</button>
+   filed on IRS&rsquo;s proposed rule treating the refunded portion of four tax credits as a federal public benefit under PRWORA,
+   read against <button class="def" data-t="IRS's response" data-d="In the final rule, IRS describes the arguments commenters made and answers them in prose, section by section (whether the refunded portion of the credits is a federal public benefit, the definition of &ldquo;qualified alien&rdquo;, the &ldquo;refunded portion&rdquo;, the timing of the status determination, joint returns, the self-certification, miscellaneous comments and the Special Analyses). This browser files each argument under IRS&rsquo;s own description of it, grouped by section, so you can read what commenters said beside what IRS said in reply, and see whether IRS answered it.">IRS&rsquo;s response to comments</button>.</p>
+
+  <div class="figures">
+   <div class="fig-col">
+    <span class="cap">Total received</span><div class="fig-hair"></div>
+    <span class="fig dim" id="t-va">&ndash;</span>
+    <span class="fig-label">comments received, by
+     <button class="def" data-t="IRS's count" data-d="The final rule states that the Treasury Department and the IRS received 14,752 public comments on the proposed rule. Regulations.gov posts 14,752 of them on the public docket.">IRS&rsquo;s count</button></span>
+   </div>
+   <div class="fig-box">
+    <span class="cap">In this index</span><div class="fig-hair"></div>
+    <div class="ix-total"><span class="fig accent" id="f-count">&ndash;</span>
+     <span class="fig-label accent"><button class="def" data-t="Unique" data-d="One record per distinct filing. Where the same filer submitted the same letter more than once, one copy is kept and the rest set aside. A template letter filed by different organizations is not a duplicate.">unique</button> comment letters</span></div>
+    <div class="ix-split" id="ix-split" role="img" aria-label="Organizations and individuals">
+     <span class="seg org" id="seg-org"></span><span class="seg ind" id="seg-ind"></span></div>
+    <div class="ix-parts">
+     <div class="part" id="part-org"><span class="pn"><b class="num" id="f-org">&ndash;</b> <button class="def" data-t="Organizations" data-d="Every comment letter filed on behalf of an organization is included: a nonprofit organization, state or local government, academic institution, legislator, professional or trade association or health system. A filing on organizational letterhead, signed in a staff capacity, or written on behalf of an institution is attributed to an organization. Submissions by elected officials, such as members of Congress, state legislators and state treasurers, are likewise treated as organizational." title="Every comment letter filed on behalf of an organization is included: a nonprofit organization, state or local government, academic institution, legislator, professional or trade association or health system. A filing on organizational letterhead, signed in a staff capacity, or written on behalf of an institution is attributed to an organization. Submissions by elected officials, such as members of Congress, state legislators and state treasurers, are likewise treated as organizational.">organizations</button></span></div>
+     <div class="part" id="part-ind"><span class="pn"><b class="num" id="f-ind">&ndash;</b> <button class="def" data-t="Individuals" data-d="Every comment letter filed by an individual is included. A person describing their own occupation or expertise is treated as an individual. Comments typed into the regulations.gov comment box, with no document attached, are outside this index." title="Every comment letter filed by an individual is included. A person describing their own occupation or expertise is treated as an individual. Comments typed into the regulations.gov comment box, with no document attached, are outside this index.">individuals</button></span></div>
+    </div>
+   </div>
+  </div>
+
+  <p class="fignote"><b>Note:</b> The comment docket was analyzed using an AI-assisted review of each filing&rsquo;s text. This tool should be used as a navigation aid, and data should be verified before relying on it. For more detail, see the <a href="#method">methodology and glossary</a>.</p>
+ </div>
+</header>
+
+
+<div class="tools" id="tools">
+   <div class="wrap">
+    <div class="searchrow">
+     <div class="mode viewsw" role="group" aria-label="View">
+      <button type="button" data-v="comments" aria-pressed="true">By comment</button>
+      <button type="button" data-v="arguments" aria-pressed="false">By argument</button>
+     </div>
+     <label class="sbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search organization names and comment text" aria-label="Search">
+     </label>
+     <span class="count" id="count"></span><span class="loading" id="load" hidden><span class="spin" id="loadspin"></span><span id="loadtxt">Loading full text&hellip;</span></span>
+     <button class="csvbtn" id="csv" type="button" title="Download the current results as CSV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>CSV</button>
+     <button class="clearall" id="clearall" type="button" hidden>Clear all</button>
+     <button class="def srchdef" type="button" data-t="Search syntax" data-d="Each word you type is matched on its own, and a filing is shown only if it contains every word, in any order. Matching ignores capitals and finds a word inside a longer one, so comment also matches comments and commented. Single letters are ignored. There are no operators, quotation marks or wildcards: OR, NOT and quoted phrases are searched as ordinary words. In the comment view the search covers an organization&rsquo;s name, the comment ID, the comment box and the full text of the attachments. On an argument page it covers the organization&rsquo;s name, the comment ID, the comment box and the passage quoted for that argument. On the list of arguments it covers each argument&rsquo;s code and label.">Search syntax</button>
+    </div>
+    <div class="chips" id="chips"></div>
+   </div>
+</div>
+
+<div class="wrap">
+ <div class="cols" id="cols">
+  <nav class="rail" id="rail" aria-label="Filters"></nav>
+  <nav class="rail argnav" id="argnav" aria-label="Sections of the response" hidden></nav>
+  <main id="main">
+   <div id="results"><div class="empty">Loading&hellip;</div></div>
+  </main>
+ </div>
+</div>
+
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="poptitle">
+ <div class="popbox">
+  <span class="cap">Definition</span>
+  <h3 id="poptitle"></h3>
+  <p id="popbody"></p>
+  <button id="popclose" type="button">Close</button>
+ </div>
+</div>
+
+<div class="doc" id="doc" role="dialog" aria-modal="true" aria-labelledby="doctitle">
+ <div class="docbox" id="docbox"></div>
+</div>
+
+<section id="method">
+ <div class="wrap">
+  <details class="methodwrap" id="methodwrap">
+   <summary>
+    <span class="cap">Reference</span>
+    <h2>Methodology &amp; glossary</h2>
+    <span class="mw-hint"><span class="lbl"></span>
+     <svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+   </summary>
+
+   <details class="sub" open>
+    <summary><svg class="schev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>Status and accuracy</summary>
+    <div class="sub-body prose">
+     <p>Classifications were produced by an AI-assisted reading of each filing, and every label is tied to a
+verbatim excerpt verified against the filing&rsquo;s own text. The argument vocabulary was drafted on 23 December 2026, the day the final rule was published, and has not yet been reviewed. No accuracy figure is reported: the classifications have not been checked against an independent reading. Errors of both omission and commission should be presumed to remain. Of the <span class="num"
+data-t="versions_selected">0</span> strongest versions selected, <span class="num" data-t="versions_reviewed">0</span>
+have so far been reviewed by hand. Counts and labels should be checked against the filings before they are relied on.</p>
+     <p>The index currently comprises <b class="num" id="m-count">&ndash;</b> records<span id="m-sub" hidden></span>:
+      <b class="num" id="m-cls">&ndash;</b> classified, <b class="num" id="m-pend">&ndash;</b> withheld pending manual
+      review and <b class="num" id="m-uncl">&ndash;</b> not yet classified. Data built <span id="m-built">&ndash;</span>.</p>
+    </div>
+   </details>
+
+   <details class="sub">
+    <summary><svg class="schev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>Scope and selection</summary>
+    <div class="sub-body prose">
+     <p>IRS&rsquo;s final rule reports <span class="num" data-t="va_comments">14,752</span> comments received on the
+proposed rule, of which <span class="num" data-t="posted">14,752</span> are posted to the public docket. This
+index covers a defined subset of that record.</p>
+<p>This index covers the 72 comment letters: filings that attached a document, from organizations and
+individuals alike. Of the 76 such filings, 3 duplicate copies from the same filer were set aside and 1 whose
+attachments do not concern the rule was excluded. Two letters that address other rulemakings are included and carry
+no argument. Only attached documents are indexed and searchable; text typed into the regulations.gov comment box
+is not, so a substantively reasoned comment typed into that box is absent.</p>
+<p>69 of the 72 letters carry at least one argument. The arguments were identified in the 70 letters that address
+this rule; one of them, from the Illinois Department of Revenue, describes the rule&rsquo;s effect on state credits and
+makes no argument.</p>
+    </div>
+   </details>
+
+   <details class="sub">
+    <summary><svg class="schev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>Extraction and deduplication</summary>
+    <div class="sub-body prose">
+     <p>The docket was obtained as a bulk CSV export from regulations.gov, and attachments were retrieved from
+      downloads.regulations.gov. Text extraction was performed using PyMuPDF for PDF files and python-docx for Word documents; pages without a text layer were transcribed by optical character recognition (EasyOCR).
+      A comment from the Center on Budget and Policy Priorities (IRS-2026-1057-13365) attached seventeen appendices of statutes, reports, and research. The comment letter is indexed in full; the appendices are not.</p>
+     <p>Near-duplicate detection used MinHash locality-sensitive hashing over five-word shingles (128 permutations
+      in 32 bands), with submissions clustered at an estimated Jaccard similarity of 0.55 and verified against exact
+      similarity. Among the comment letters, a copy was set aside only where the same filer submitted the same letter more than once (for successive drafts, the last filed is kept); a template letter submitted by different filers is not treated as a duplicate, and each filer is counted separately.</p>
+    </div>
+   </details>
+
+   <details class="sub">
+    <summary><svg class="schev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>Classification</summary>
+    <div class="sub-body prose">
+     <p>Each letter was read in full by a large language model (Anthropic Claude) against a fixed brief and a
+closed, controlled vocabulary: position on the rule, filing type, commenter type and sub-type, organization name,
+provisions addressed, requests made, evidence offered, commenter attributes, geographic scope and state.
+The arguments were identified separately. Each of the 70 letters on this rule was read in full a second time, and every argument it makes was recorded as a claim: a short statement of the point with a verbatim quotation from the letter (1,325 claims). After the final rule was published, each claim was matched to the passage of IRS&rsquo;s response that describes it, or to none; the letters were not read again. Of the 80 argument codes, 67 are passages of
+IRS&rsquo;s response to comments in the final rule, and 13 record arguments that the response does not describe.
+A letter carries a code when at least one of its claims was matched to it, and the quotation shown is that claim&rsquo;s.</p>
+     <p>Each assigned value was required to be accompanied by a verbatim quotation from the source filing, and every
+      quotation was verified programmatically against the extracted text, after normalizing Unicode, typographic
+      quotation marks, whitespace, line-break hyphenation and footnote reference markers. Where any quotation in a
+      record could not be located, all values for that record were discarded rather than partially retained. Fields
+      not substantiated by the filing were left empty; an absent value should be read as &ldquo;not established&rdquo;
+      rather than &ldquo;not present&rdquo;.</p>
+     <p>The classification is AI-assisted throughout; errors of omission and commission should be presumed to remain,
+      and the labels are intended as a finding aid for identifying filings that warrant direct review, not as a
+      citable characterization of any commenter. Individuals&rsquo; names are not displayed.</p>
+    </div>
+   </details>
+
+   <details class="sub">
+    <summary><svg class="schev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>Arguments, IRS&rsquo;s response and strongest versions</summary>
+    <div class="sub-body prose">
+     <p>IRS&rsquo;s final rule (<span id="m-cite">91 FR 85190</span>) describes the arguments commenters made and answers
+them in prose under its own headings: <code>A</code> treating the refunded portion of the credits as a federal public benefit, <code>B</code> the definition of &ldquo;qualified alien&rdquo;, <code>C</code> the &ldquo;refunded portion&rdquo;, <code>D</code> the timing of the status determination, <code>E</code> joint returns, <code>F</code> the self-certification and <code>G</code> miscellaneous comments, with <code>SA</code> for the comments it answers in the Special Analyses. IRS answers comments paragraph by paragraph, so each heading is divided into the comments answered under it (<code>A.5.f</code> is the sixth comment answered under heading A.5); the short label on each is drafted in this analysis from IRS&rsquo;s description of the comment. <code>X</code> codes are arguments that no passage of the response describes. Each argument page sets
+IRS&rsquo;s description of the argument and its answer, quoted from the final rule, beside the filings coded to it. Each answer carries a tag read from IRS&rsquo;s own words: <i>Rule revised</i> where the answer says the final regulations revise the rule, <i>Called outside the scope</i> where it says the comment is beyond or outside the scope of the regulations, and <i>Answered, no change</i> otherwise. The tag records how IRS framed its answer, not whether the answer meets the argument. An argument that no passage of the response describes has no answer to tag and is marked <i>Not addressed in the final rule</i>. Where the response answers an argument but does not address one or more of the strongest versions selected for it, the argument is also marked <i>Answered only in part</i>, and each such version is marked on the argument&rsquo;s page. Each argument&rsquo;s page also lists the topic arguments from an earlier sorting of the same claims, made on 8 November 2026 before the final rule was published, and each of those shows the passages of the response its claims were matched to.</p>
+     <p><b>IRS responds to this comment.</b> Where the final rule describes a single comment or a few comments
+(&ldquo;one commenter&rdquo;, &ldquo;a few commenters&rdquo;) rather than commenters in general, the filing IRS most likely meant was found by text search, and confirmed by a reviewer. Confirmed filings carry this tag, with IRS&rsquo;s
+      sentence, and can be filtered on under <i>Response</i> in the comment view. IRS does not name commenters, so
+      each match is a judgement; descriptions of a large number of commenters were not matched.</p>
+     <p><b>Strongest versions.</b> For each argument and side, up to eight filings are shortlisted by evidence type
+      (legal analysis, published citations, quantified figures, proposed regulatory text). Each is scored 0&ndash;2 on
+      support, specificity, engagement with IRS&rsquo;s stated rationale (weighted double) and completeness, for a total
+      of 0&ndash;10; for an argument the response does not describe there is no passage to engage, so engagement is not scored: the total is out of 6 and a version needs at least 5. Filings scoring at least 8 are grouped into up to four distinct lines of reasoning, which are
+      ranked by pairwise comparison. Each version carries a verified verbatim excerpt and the sentence of IRS&rsquo;s
+      answer that best meets it, or a note that the answer does not. Beneath it, an <i>assessment</i> states in one sentence how far IRS&rsquo;s answer meets
+      that version; it is made in this analysis, by the same model-assisted review that selects the versions, and is not IRS&rsquo;s text. That assessment is confined to the answer passage
+      shown; IRS may address the point elsewhere in the rule. <b>Human review of the strongest versions has not yet been completed.</b> The selections, their ranking and the assessment of how far IRS&rsquo;s answer meets each version are model-generated and have not been reviewed by a person; the <i>Answered only in part</i> mark rests on those assessments. They should be checked against the filings and the final rule before they are relied on.</p>
+    </div>
+   </details>
+
+   <details class="sub">
+    <summary><svg class="schev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>Glossary</summary>
+    <div class="sub-body prose">
+     <dl class="gloss">
+      <dt>Unique</dt><dd>One record per distinct letter. Where the same filer submitted the same letter more than once, a single copy is retained (for successive drafts, the last filed) and the remainder withheld.</dd>
+      <dt>Comment letter</dt><dd>A submission that included an uploaded document, rather than only text entered in the regulations.gov comment box, whether filed by an organization or by an individual.</dd>
+      <dt>Counts are filings</dt><dd>Every number counts comment letters, not people. A template letter submitted by different filers is counted once for each filer.</dd>
+      <dt>Position</dt><dd>The filing&rsquo;s stance on the rule: Oppose, Support, Mixed (supports some
+       parts, opposes others), or Neutral or technical. Blank when the filing states no stance. A filing whose only request is more time or a hearing is Neutral or technical; no letter on this docket is of that kind.</dd>
+      <dt>Argument</dt><dd>One of the arguments IRS&rsquo;s final rule describes, or an argument outside that
+       catalogue, that the filing makes, each backed by a quotation from the filing.</dd>
+      <dt>Commenter type</dt><dd>Organization or individual, judged from the filing itself. Sub-type gives the
+       finer category.</dd>
+      <dt>Evidence offered</dt><dd>What the filer put behind the argument: citations, legal analysis, case
+       stories, figures, proposed regulatory text.</dd>
+      <dt>Strongest versions</dt><dd>The distinct lines of an argument that are hardest for IRS&rsquo;s response to
+       set aside, selected as described above.</dd>
+      <dt>Classification pending</dt><dd>The automated reading could not be traced word for word to the filing,
+       so its labels were withheld; the filing is held for hand review.</dd>
+     </dl>
+    </div>
+   </details>
+
+  </details>
+ </div>
+</section>
+<footer class="contact">
+ <div class="wrap">
+  <p>Questions or feedback? Contact
+   <a href="mailto:rulemaking@democracyforward.org">rulemaking@democracyforward.org</a>.</p>
+ </div>
+</footer>
+
+<script>
+"use strict";
+/* ------------------------------------------------------------------ *
+ * Argument browser: docket-analysis-kit/browser_arg/index.html. Fill every double-brace placeholder (README.md).
+ *   data/comments.json    metadata + 150 records, loaded up front
+ *   data/arguments.json   IRS's catalogue of arguments, its answers and response types
+ *   data/text/<id>.json   filing text, fetched only when a document opens
+ * Routes: #comments, #arguments, #argument/<code>
+ * Every count is computed here from the records, so it follows the rail.
+ * ------------------------------------------------------------------ */
+const el=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Number(n||0).toLocaleString("en-US");
+const PAGE=25;
+
+const LABEL={kind:"Commenter type",pos:"Position",sub:"Commenter sub-type",filing:"Filing type",
+  ev:"Evidence offered",attr:"Commenter attributes",arg:"Arguments",status:"Status",va:"Response",
+  prov:"Provisions addressed",law:"Legal claims",asks:"What they asked for",geo:"Geographic scope",st:"State"};
+const FIELD={kind:"kind",pos:"position",sub:"subtype",filing:"filing",ev:"evidence",
+  attr:"attributes",arg:"arguments",status:"status",va:"va_responds",
+  prov:"provisions",law:"legal_claims",asks:"asks",geo:"scope",st:"state"};
+/* tag-family hue for each facet, reusing the OMB browser's families */
+const FCOL={kind:"sec",sub:"sub",attr:"attr",pos:"pos",arg:"arg",filing:"asks",ev:"ev",status:"fa",va:"fa",
+  prov:"prov",law:"fa",asks:"asks",geo:"attr",st:"attr"};
+const FAM=[{label:"Who filed",keys:["kind","sub","attr","geo","st"]},
+           {label:"What they said",keys:["pos","arg","prov","law","asks","ev"]},
+           {label:"Record",keys:["va"]}];
+const FIXED_ORDER={pos:["Oppose","Support","Mixed","Neutral or technical"],
+  kind:["Organization","Individual"],status:["classified","pending","unclassified"]};
+const STATUS_LABEL={classified:"Classified",pending:"Classification pending",unclassified:"Not yet classified"};
+
+let META={}, DOCS=[], BYID={}, ARGS=[], ARG={}, SECTIONS=[], SECT={}, ORDER=[], ORDIX={};
+const sel={};
+const qs={comments:"",arguments:"",argument:"",topic:""};
+let TOPICS=[], TOPIC={}, TFAM={};   // data/topics.json: the topic arguments of the earlier sorting
+const isGapCode=c=>!!ARG[c]&&ARG[c].section==="GAP";
+let view="comments", argCode=null, shown=PAGE, sortMode="outline", vaOpen=false;
+
+/* ---------- helpers ---------- */
+const VA_YES="IRS responds to this comment";
+const vals=(r,k)=>{if(k==="va") return (r.va_responds||[]).length?[VA_YES]:[];
+  const v=r[FIELD[k]]; if(v==null||v==="") return [];
+  return Array.isArray(v)?v.filter(x=>x!==""&&x!=null):[v];};
+const isCls=r=>r.status==="classified";
+const vaResp=(r,code)=>(r.va_responds||[]).find(v=>v.code===code);
+const raises=(r,code)=>(isCls(r)&&Array.isArray(r.arguments)&&r.arguments.includes(code))||!!vaResp(r,code);
+function shortLabel(a){
+  let s=String(a.label||a.code);
+  if(s.startsWith(a.code+" ")) s=s.slice(a.code.length+1);
+  return s.replace(/^Not in IRS outline:\s*/i,"").replace(/^./,c=>c.toUpperCase());
+}
+const argName=code=>ARG[code]?code+" "+shortLabel(ARG[code]):code;
+function dispVal(k,v){
+  if(k==="arg") return argName(v);
+  if(k==="status") return STATUS_LABEL[v]||v;
+  return v;
+}
+function posClass(p){
+  if(!p) return "";
+  if(p==="Oppose"||p==="Support"||p==="Mixed") return p;
+  if(p.startsWith("Neutral")) return "Neutral";
+  return "";
+}
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function fdate(d){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||""); if(!m) return d||"";
+  return (+m[3])+" "+MON[+m[2]-1]+" "+m[1];}
+/* Individuals' names are never shown: only an organization's own name (or
+   its regulations.gov title) is used, whatever else the record carries. */
+function nameOf(r){
+  if(r.kind==="Organization")
+    return r.org||String(r.title||"").replace(/^Comment (from|Submitted by)\s+/i,"")||"Organization (name not recorded)";
+  return r.kind==="Individual"?"Individual commenter":"Commenter, type not determined";
+}
+const subLabel=r=>r.kind==="Organization"?"Organization type":"Commenter sub-type";
+function badge(r){
+  if(r.status==="pending") return '<span class="pos stat">Classification pending</span>';
+  if(r.status!=="classified") return '<span class="pos stat">Not yet classified</span>';
+  const c=posClass(r.position);
+  if(!c) return '<span class="pos None">No position</span>';
+  return '<span class="pos '+c+'">'+esc(c==="Neutral"?"Neutral":r.position)+"</span>";
+}
+/* Escape a raw string and wrap every case-insensitive occurrence of any
+   needle in <mark>. Matching runs on the raw text; only the pieces are
+   inserted, each escaped, so no data ever reaches innerHTML unescaped. */
+function markAll(raw,needles){
+  raw=String(raw||"");
+  const low=raw.toLowerCase(), rng=[];
+  (needles||[]).forEach(n=>{ n=String(n||"").toLowerCase(); if(n.length<2) return;
+    let i=low.indexOf(n); while(i>=0){ rng.push([i,i+n.length]); i=low.indexOf(n,i+n.length);} });
+  if(!rng.length) return esc(raw);
+  rng.sort((a,b)=>a[0]-b[0]);
+  const m=[]; rng.forEach(r=>{const t=m[m.length-1]; if(t&&r[0]<=t[1]) t[1]=Math.max(t[1],r[1]); else m.push(r.slice());});
+  let out="",p=0; m.forEach(([a,b])=>{out+=esc(raw.slice(p,a))+"<mark>"+esc(raw.slice(a,b))+"</mark>";p=b;});
+  return out+esc(raw.slice(p));
+}
+const qtoks=q=>(q||"").split(/\s+/).filter(t=>t.length>=2);
+
+/* ---------- filtering ---------- */
+function facetPass(r,skip){
+  for(const k in sel){ if(k===skip||!sel[k].size) continue;
+    const vs=vals(r,k); let hit=false;
+    for(const v of sel[k]) if(vs.includes(v)){hit=true;break;}
+    if(!hit) return false; }
+  return true;
+}
+function textHay(r,code){
+  const own=r.kind==="Organization"?[r.org,r.title]:[];
+  if(code) return own.concat([r.comment,r.id,r.argument_quotes?r.argument_quotes[code]:""]).join(" ").toLowerCase();
+  /* comment view: also the full text, once it has loaded */
+  return own.concat([r.comment,r.id,SEARCH&&SEARCH[r.id]||""]).join(" ").toLowerCase();
+}
+/* data/search.json ({Document ID: lowercased comment box + attachment text})
+   loads the first time someone searches the comment view. Every keystroke
+   takes a new token; a load that finishes re-renders only if its token is
+   still the newest, so a slow load never applies to a stale query. */
+let SEARCH=null, searchP=null, searchSeq=0, searchFailed=false;
+function ensureSearch(){
+  if(SEARCH) return Promise.resolve(true);
+  if(!searchP){
+    el("load").hidden=false; el("loadspin").hidden=false; el("loadtxt").innerHTML="Loading full text&hellip;";
+    searchP=fetch("data/search.json",{cache:"no-cache"}).then(r=>{if(!r.ok) throw new Error(r.status); return r.json();})
+      .then(d=>{SEARCH=d; searchFailed=false; el("load").hidden=true; return true;})
+      .catch(()=>{searchP=null; searchFailed=true; el("loadspin").hidden=true;
+        el("loadtxt").textContent="Full text could not be loaded; searching names and comment box only."; return false;});
+  }
+  return searchP;
+}
+function fullTextIfNeeded(){
+  const seq=++searchSeq;
+  if(view!=="comments"||!qs.comments||SEARCH) return;
+  ensureSearch().then(ok=>{ if(ok&&seq===searchSeq&&view==="comments") render(); });
+}
+function textPass(r,q,code){
+  if(!q) return true; const h=textHay(r,code);
+  return qtoks(q).every(t=>h.includes(t));
+}
+/* the records the current view is about, before the facet under count */
+function baseRecords(skip){
+  if(view==="comments") return DOCS.filter(r=>facetPass(r,skip)&&textPass(r,qs.comments));
+  if(view==="argument") return DOCS.filter(r=>raises(r,argCode)&&facetPass(r,skip)&&textPass(r,qs.argument,argCode));
+  return DOCS.filter(r=>facetPass(r,skip));
+}
+const anySel=()=>Object.values(sel).some(s=>s&&s.size);
+
+/* ---------- rail ---------- */
+function buildRail(){
+  const rail=el("rail"); rail.innerHTML="";
+  FAM.forEach(fam=>{
+    const box=document.createElement("div"); box.className="fam";
+    box.innerHTML='<div class="famhead"><span class="cap">'+esc(fam.label)+'</span></div>';
+    fam.keys.forEach(k=>{
+      if(k==="va"&&!DOCS.some(r=>(r.va_responds||[]).length)) return;
+      const d=document.createElement("details"); d.className="fct"; d.dataset.key=k; d.dataset.f=FCOL[k];
+      d.innerHTML='<summary><span class="fdot"></span><span>'+esc(LABEL[k])+'</span><span class="nsel" hidden></span>'+
+        '<span class="tw">&#9654;</span></summary><div class="fbody">'+
+        '<input class="ffilter" placeholder="Filter&hellip;" aria-label="Filter '+esc(LABEL[k])+'" hidden>'+
+        '<div class="opts"></div><button class="more" type="button" hidden></button></div>';
+      box.appendChild(d);
+    });
+    rail.appendChild(box);
+  });
+  rail.addEventListener("input",e=>{if(e.target.classList.contains("ffilter"))paintFacet(e.target.closest("details.fct"));});
+  rail.addEventListener("click",e=>{
+    const m=e.target.closest(".more");
+    if(m){const d=m.closest("details.fct");d.dataset.all=d.dataset.all?"":"1";paintFacet(d);return;}
+    const o=e.target.closest(".opt");
+    if(o){const k=o.closest("details.fct").dataset.key,v=o.dataset.v;
+      sel[k]=sel[k]||new Set(); sel[k].has(v)?sel[k].delete(v):sel[k].add(v);
+      shown=PAGE; render();}
+  });
+}
+/* counts exclude this facet's own filter (standard faceted behaviour);
+   a selected value stays listed at 0 so it can always be unticked */
+function countsFor(k){
+  const c={}; baseRecords(k).forEach(r=>vals(r,k).forEach(v=>c[v]=(c[v]||0)+1));
+  if(sel[k]) sel[k].forEach(v=>{if(!(v in c)) c[v]=0;});
+  const e=Object.entries(c), fo=FIXED_ORDER[k];
+  if(k==="arg") return e.sort((a,b)=>(ORDIX[a[0]]??999)-(ORDIX[b[0]]??999));
+  if(fo){const ix=v=>{const i=fo.indexOf(v);return i<0?999:i;};
+    return e.sort((a,b)=>ix(a[0])-ix(b[0]));}
+  return e.sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+}
+function optHTML(k,v,c){
+  const on=sel[k]&&sel[k].has(v);
+  const isArg=k==="arg"&&ARG[v];
+  const lb=isArg?esc(shortLabel(ARG[v])):esc(dispVal(k,v));
+  return '<button class="opt" type="button" aria-pressed="'+(on?"true":"false")+'" data-v="'+esc(v)+'"'+
+    (isArg?' title="'+esc(argName(v))+'"':"")+'>'+
+    '<span class="bx">&#10003;</span><span class="lb">'+lb+'</span><span class="ct num">'+fmt(c)+"</span></button>";
+}
+document.addEventListener("toggle",e=>{
+  const d=e.target; if(!d.classList||!d.classList.contains("allf")) return;
+  d.open?ALLOPEN.add(d.dataset.a):ALLOPEN.delete(d.dataset.a);
+},true);
+const OPENSEC=new Set();   // argument sections the reader has opened in the rail
+const SECT_SHORT={"GAP":"Not in IRS\u2019s response outline"};   // IRS: filled from the families at boot
+const SECTION_NAME={"GAP":"Not in IRS\u2019s response outline"};
+const secName=c=>SECTION_NAME[c]||(c?"Section "+String(c)[0]:c);
+/* the rail and index chips work at the section letter; a.section holds the family */
+const secOf=a=>a.section==="GAP"?"GAP":String(a.section||"")[0];
+document.addEventListener("toggle",e=>{
+  const d=e.target; if(!d.classList||!d.classList.contains("osub")) return;
+  d.open?OPENSEC.add(d.dataset.s):OPENSEC.delete(d.dataset.s);
+},true);
+function paintFacet(det){
+  const k=det.dataset.key, all=countsFor(k);
+  const inp=det.querySelector(".ffilter");
+  inp.hidden = k!=="arg" && all.length<=14;
+  const needle=(!inp.hidden&&inp.value||"").toLowerCase();
+  const list=all.filter(([v])=>!needle||dispVal(k,v).toLowerCase().includes(needle));
+  const box=det.querySelector(".opts"), more=det.querySelector(".more");
+  if(k==="arg"){
+    /* grouped under IRS's topic families, in catalogue order */
+    const groups=new Map();
+    list.forEach(([v,c])=>{const s=ARG[v]?ARG[v].section:"GAP"; if(!groups.has(s)) groups.set(s,[]); groups.get(s).push([v,c]);});
+    let html="";
+    groups.forEach((items,s)=>{
+      const nsel=items.filter(([v])=>sel.arg&&sel.arg.has(v)).length;
+      const open=OPENSEC.has(s)||nsel>0||!!needle;
+      html+='<details class="osub" data-s="'+esc(s)+'"'+(open?" open":"")+'><summary>'+
+        '<span class="tw" aria-hidden="true">&#9656;</span><span class="sn">'+esc(SECT_SHORT[s]||s)+"</span>"+
+        (nsel?'<span class="nsel">'+nsel+"</span>":"")+'<span class="sc">'+items.length+"</span></summary>"+
+        items.map(([v,c])=>optHTML(k,v,c)).join("")+"</details>";
+    });
+    box.innerHTML=html||'<div style="padding:.3rem;color:var(--dim);font-size:.8rem">No match</div>';
+    more.hidden=true;
+  }else{
+    const open=det.dataset.all||needle;
+    box.innerHTML=(open?list:list.slice(0,6)).map(([v,c])=>optHTML(k,v,c)).join("")||
+      '<div style="padding:.3rem;color:var(--dim);font-size:.8rem">No match</div>';
+    more.hidden=list.length<=6;
+    more.textContent=open?"Show fewer":"Show all "+list.length;
+  }
+  const n=det.querySelector(".nsel"),c=(sel[k]&&sel[k].size)||0;
+  n.hidden=!c; n.textContent=c;
+}
+
+/* ---------- chips ---------- */
+function buildChips(){
+  const c=el("chips"); c.innerHTML="";
+  for(const k in sel) for(const v of sel[k]){
+    const b=document.createElement("button"); b.className="chip"; b.type="button";
+    b.dataset.f=FCOL[k];
+    b.innerHTML="<span>"+esc(LABEL[k]+": "+dispVal(k,v))+"</span><span class='x' aria-hidden='true'>&times;</span>";
+    b.setAttribute("aria-label","Remove filter "+LABEL[k]+": "+dispVal(k,v));
+    b.onclick=()=>{sel[k].delete(v);shown=PAGE;render();};
+    c.appendChild(b);}
+  el("clearall").hidden=view==="comments"?(!anySel()&&!qs[view]):!qs[view];
+}
+
+/* ---------- position split (diverging: oppose | mixed | neutral | support) ---------- */
+function tally(recs){
+  const t={n:0,pos:{Oppose:0,Mixed:0,Neutral:0,Support:0,none:0},kind:{Organization:0,Individual:0,other:0}};
+  recs.forEach(r=>{t.n++;
+    const p=posClass(r.position); t.pos[p||"none"]++;
+    const k=r.kind==="Organization"||r.kind==="Individual"?r.kind:"other"; t.kind[k]++;});
+  return t;
+}
+function splitBar(t,max,label){
+  const p=t.pos, w=max?Math.max(0,Math.min(100,100*t.n/max)):0;
+  const segs=[["o",p.Oppose],["m",p.Mixed],["n",p.Neutral],["s",p.Support]].filter(s=>s[1]>0);
+  const tot=segs.reduce((a,s)=>a+s[1],0);
+  const lab=label||splitText(t);
+  return '<span class="track" role="img" aria-label="'+esc(lab||"No filings")+'" title="'+esc(lab||"No filings")+'">'+
+    '<span class="sbar" style="width:'+w.toFixed(1)+'%">'+
+    segs.map(s=>'<span class="'+s[0]+'" style="flex:'+s[1]+' 1 0"></span>').join("")+
+    (tot===0&&t.n>0?'<span class="n" style="flex:1 1 0"></span>':"")+
+    "</span></span>";
+}
+function splitText(t){
+  const p=t.pos, out=[];
+  if(p.Oppose) out.push(p.Oppose+" oppose");
+  if(p.Mixed) out.push(p.Mixed+" mixed");
+  if(p.Neutral) out.push(p.Neutral+" neutral");
+  if(p.Support) out.push(p.Support+" support");
+  if(p.none) out.push(p.none+" no position");
+  return out.join(" · ");
+}
+function kindText(t){
+  const k=t.kind, out=[k.Organization+" org",k.Individual+" ind"];
+  if(k.other) out.push(k.other+" other");
+  return out.join(" · ");
+}
+const LEGEND='<div class="legend" aria-label="Position colours">'+
+  '<span><i class="k-opp"></i>Oppose</span><span><i class="k-mix"></i>Mixed</span>'+
+  '<span><i class="k-neu"></i>Neutral or technical</span><span><i class="k-sup"></i>Support</span></div>';
+
+/* ---------- view: by comment ---------- */
+/* collapsed card: who they are, what they filed, and the first two arguments (all of them crowded
+   the list; the open card and the argument pages have the rest) */
+const ROW=[["sub","Type"],["ev","Evidence"]];
+function tagRuns(r){
+  return ROW.map(([k,label])=>{
+    if(k!=="sub"&&!isCls(r)) return "";
+    const vs=vals(r,k); if(!vs.length) return "";
+    const on=sel[k]||new Set();
+    const ordered=[...vs].sort((a,b)=>(on.has(b)?1:0)-(on.has(a)?1:0));
+    const head=ordered.slice(0,3), rest=ordered.length-head.length;
+    return '<span class="run" data-f="'+FCOL[k]+'"><span class="runlabel">'+label+"</span>"+
+      head.map(v=>'<span class="tg'+(on.has(v)?" hit":"")+'">'+esc(dispVal(k,v))+"</span>").join("")+
+      (rest>0?'<span class="tg tg-more">+'+rest+"</span>":"")+"</span>";
+  }).join("")+argRun(r);
+}
+/* a taste of the arguments: two, then an ellipsis when there are more */
+function argRun(r){
+  const as=isCls(r)?(r.arguments||[]):[]; if(!as.length) return "";
+  const on=sel.arg||new Set();
+  const ordered=[...as].sort((a,b)=>(on.has(b)?1:0)-(on.has(a)?1:0));
+  const head=ordered.slice(0,2), rest=ordered.length-head.length;
+  return '<span class="run" data-f="arg"><span class="runlabel">Arguments</span>'+
+    head.map(c=>'<a class="tg'+(on.has(c)?" hit":"")+'" href="#argument/'+encodeURIComponent(c)+'" title="'+
+      esc(argName(c))+'">'+esc(ARG[c]?shortLabel(ARG[c]):c)+"</a>").join("")+
+    (rest>0?'<span class="tg tg-more" title="'+rest+' more">&hellip;</span>':"")+"</span>";
+}
+function metaRow(r){
+  const parts=[];
+  if((r.va_responds||[]).length) parts.push('<span class="vatag" title="'+esc(r.va_responds.map(v=>(v.code?v.code+": ":"")+v.sentence).join("\n"))+
+    '">IRS responds to this comment</span>');
+  if(r.kind) parts.push(esc(r.kind));
+  parts.push(esc(fdate(r.date)));
+  parts.push('<span class="mono">'+esc(r.id)+"</span>");
+  if(r.family_size>1) parts.push('<span class="fam-n">sent by '+fmt(r.family_size)+" people</span>");
+  if(r.has_attachment) parts.push("Attachment");
+  return parts.join("<span class='bull'></span>");
+}
+function excerpt(r){
+  const t=String(r.comment||"").replace(/\s+/g," ").trim();
+  const toks=qtoks(qs.comments);
+  if(toks.length&&SEARCH&&SEARCH[r.id]&&!toks.some(k=>t.toLowerCase().includes(k))){
+    /* matched in the attachment text only: show where */
+    const f=SEARCH[r.id], k=toks.find(x=>f.includes(x));
+    if(k){const i=f.indexOf(k), a=Math.max(0,i-90), b=Math.min(f.length,i+k.length+150);
+      return '<p class="excerpt"><span class="exlab">In the filing text:</span> '+(a>0?"\u2026":"")+
+        markAll(f.slice(a,b),toks)+(b<f.length?"\u2026":"")+"</p>";}
+  }
+  if(!t) return "";
+  let s=t;
+  if(toks.length){const i=t.toLowerCase().indexOf(toks[0]); if(i>90) s="…"+t.slice(i-60);}
+  return '<p class="excerpt">'+markAll(s,toks)+"</p>";
+}
+function card(r){
+  const pos=isCls(r)?posClass(r.position):"";
+  const name=nameOf(r);
+  return '<article class="entry" data-pos="'+esc(pos)+'" data-open="'+esc(r.id)+'">'+
+    '<div class="ehead"><span class="stripe"></span><span class="emain">'+
+      '<button type="button" class="orgbtn" data-open="'+esc(r.id)+'">'+markAll(name,qtoks(qs.comments))+"</button>"+
+      '<span class="erow">'+metaRow(r)+"</span>"+
+      (()=>{const t=tagRuns(r); return t?'<span class="runs">'+t+"</span>":"";})()+
+      excerpt(r)+
+    "</span>"+
+    '<span class="easide">'+badge(r)+
+      '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></div></article>';
+}
+const OPENQ=new Set();      // cards whose argument quotes are expanded
+function quoteToggle(r){
+  if(!isCls(r)||!r.argument_quotes) return "";
+  const cs=(r.arguments||[]).filter(c=>r.argument_quotes[c]);
+  Object.keys(r.argument_quotes).forEach(c=>{if(r.argument_quotes[c]&&!cs.includes(c)) cs.push(c);});
+  if(!cs.length) return "";
+  const open=OPENQ.has(r.id), id="aq-"+r.id, n=cs.length;
+  return '<div class="qfoot"><button type="button" class="qtog" data-q="'+esc(r.id)+'" aria-expanded="'+open+
+    '" aria-controls="'+esc(id)+'" aria-label="'+(open?"Hide":"Show")+" argument quotes ("+n+')">'+
+    '<span class="car" aria-hidden="true">&#9662;</span>Argument quotes ('+n+")</button></div>"+
+    '<div class="qlist" id="'+esc(id)+'"'+(open?"":" hidden")+'><ul class="alist">'+cs.map(c=>
+      '<li><a href="#argument/'+encodeURIComponent(c)+'">'+esc(argName(c))+"</a>"+
+      '<blockquote class="q">&ldquo;'+esc(r.argument_quotes[c])+"&rdquo;</blockquote></li>").join("")+"</ul></div>";
+}
+function renderComments(){
+  const isD25=r=>(r.attributes||[]).includes("D25 partner"), isPend=r=>r.status==="pending",
+    isExt=r=>(r.filing||[]).includes("Extension request only");
+  /* silent: classification-pending filings last, then D25 partners first, otherwise unchanged */
+  /* as in V1: with no filter and no search, organizations lead as one block; each block keeps document-id order */
+  const isOrg=r=>r.kind==="Organization", orgLead=!qs.comments&&!anySel();
+  const rows=DOCS.filter(r=>facetPass(r,null)&&textPass(r,qs.comments))
+    .map((r,i)=>[r,i]).sort((a,b)=>(isPend(a[0])-isPend(b[0]))||(isExt(a[0])-isExt(b[0]))||(isD25(b[0])-isD25(a[0]))||
+      (orgLead?isOrg(b[0])-isOrg(a[0]):0)||(a[1]-b[1])).map(x=>x[0]);
+  el("count").innerHTML='<span class="num">'+fmt(rows.length)+"</span> <span>of "+fmt(DOCS.length)+" filings</span>";
+  const page=rows.slice(0,shown);
+  let html=page.length?page.map(card).join(""):
+    '<div class="empty">No filings match. Remove a filter or widen the search.</div>';
+  el("results").innerHTML=html;
+  if(rows.length>shown){
+    const b=document.createElement("button"); b.className="more2"; b.type="button";
+    b.textContent="Show "+Math.min(PAGE,rows.length-shown)+" more of "+fmt(rows.length-shown)+" remaining";
+    b.onclick=()=>{shown+=PAGE;render();};
+    el("results").appendChild(b);
+  }
+  return rows;
+}
+
+/* ---------- view: argument index ---------- */
+function argStats(){
+  const recs=DOCS.filter(isCls);   // argument views ignore the comment-view filters
+  const by={}; ORDER.forEach(a=>by[a.code]=[]);
+  recs.forEach(r=>new Set(r.arguments||[]).forEach(c=>{(by[c]=by[c]||[]).push(r);}));
+  const st={}; let max=1;
+  Object.keys(by).forEach(c=>{st[c]=tally(by[c]); max=Math.max(max,st[c].n);});
+  return {st,max,by};
+}
+function argMatches(a,q){
+  if(!q) return true;
+  const h=(a.code+" "+a.label+" "+(a.va_title||"")).toLowerCase();
+  return qtoks(q).every(t=>h.includes(t));
+}
+function arow(a,t,max){
+  const gap=a.section==="GAP";
+  return '<a class="arow'+(t.n?"":" zero")+(gap?" gap":"")+'" href="#argument/'+encodeURIComponent(a.code)+'">'+
+    '<span class="acode">'+esc(a.code)+"</span>"+
+    '<span class="alabel">'+esc(shortLabel(a))+(gap&&sortMode!=="outline"?'<span class="gtag">Not in outline</span>':"")+"</span>"+
+    '<span class="acount">'+fmt(t.n)+"</span>"+
+    '<span class="asplit">'+splitBar(t,max)+'<span class="stxt">'+esc(splitText(t)||"—")+"</span></span>"+
+    '<span class="akind ktxt">'+esc(t.n?kindText(t):"—")+"</span></a>";
+}
+const AHDR='<div class="ahdr" aria-hidden="true"><span>Code</span><span>Argument</span><span class="r">Filings</span>'+
+  "<span>Position</span><span>Org · Individual</span></div>";
+function gapIntro(){
+  return '<p>These arguments appear in filings but are not among the arguments IRS&rsquo;s final rule describes. '+
+    "They come from the arguments identified in the comment letters before the final rule was published, and are the arguments on that list that no passage of IRS&rsquo;s response describes.</p>";
+}
+function gapNotice(){
+  const n=ORDER.filter(a=>a.section==="GAP").length;
+  return (!n||secPick==="GAP")?"":'<p class="ixnote"><b>'+n+" argument"+(n===1?"":"s")+"</b> made in the comment letters "+(n===1?"is":"are")+
+    ' described by no passage of IRS&rsquo;s response to comments. In outline order they come after the last section. <button type="button" class="secchip" data-sec="GAP" aria-pressed="false">Show only these</button></p>';
+}
+function filterNote(){
+  const n=Object.values(sel).reduce((a,s)=>a+(s?s.size:0),0);
+  return n?'<p class="ixnote">The '+n+" filter"+(n===1?"":"s")+" set in the comment view "+(n===1?"does":"do")+
+    " not apply here; these counts cover all filings.</p>":"";
+}
+const OPENIX=new Set();   // argument-index sections the reader has opened
+document.addEventListener("toggle",e=>{
+  const d=e.target; if(!d.classList||!d.classList.contains("asect")||qs.arguments) return;
+  d.open?OPENIX.add(d.dataset.s):OPENIX.delete(d.dataset.s);
+},true);
+let NAV=[];              // arguments.json `nav`: the sections and sub-headings of the left navigation
+function paintArgNav(){
+  const n=k=>ORDER.filter(a=>k==="all"||secOf(a)===k||"h:"+a.heading_id===k||(k==="UNANS"&&unans(a)[0]>0)).length;
+  const par=secPick.startsWith("h:")?((NAV.find(s=>s.kids.some(k=>"h:"+k.id===secPick))||{}).key||""):secPick;
+  const row=(k,code,lab,cls)=>'<button type="button" class="nv'+cls+'" data-sec="'+esc(k)+'" aria-pressed="'+(secPick===k)+'">'+
+    (code?'<span class="nc">'+esc(code)+"</span>":"")+'<span class="nl">'+esc(lab)+'</span><span class="nn">'+n(k)+"</span></button>";
+  el("argnav").innerHTML='<div class="nvh">Sections</div>'+row("all","","All arguments"," all")+
+    NAV.map(s=>row(s.key,s.code,s.label,s.key==="GAP"?" gap":"")+
+      (par===s.key?s.kids.map(k=>row("h:"+k.id,k.id,k.label," kid")).join(""):"")).join("")+
+    (n("UNANS")?row("UNANS","X","Answered only in part"," una"+(NAV.some(s=>s.key==="GAP")?"":" gap")):"");
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("#argnav [data-sec]"); if(!b) return;
+  secPick=b.dataset.sec; render();
+  const y=el("cols").getBoundingClientRect().top, t=parseFloat(getComputedStyle(el("argnav")).top)||0;
+  if(y<t) window.scrollBy(0,y-t);
+});
+let secPick="all";       // section chips on the argument index
+/* [versions the response does not answer, versions shown]; [0,0] for an argument the response does not describe */
+function unans(a){
+  if(a.section==="GAP"||a.response_type==="none") return [0,0];
+  const v=Object.values(a.leads||{}).flat();
+  return [v.filter(l=>!l.va_answers).length,v.length];
+}
+function unansText(a){return unans(a)[0]?"Answered only in part":"";}
+function argCard(a,t,vaCodes){
+  const L=a.leads||{}, nO=(t.pos||{}).Oppose||0, nS=(t.pos||{}).Support||0;
+  const lead=((nS>nO?L.Support:L.Oppose)||L.Oppose||L.Support||[])[0];
+  const pos=!t.n?"":nO>nS?"Oppose":nS>nO?"Support":"Mixed";
+  const meta=[esc(a.section==="GAP"?"Not in IRS’s response outline · "+a.code:a.section+" · "+a.code),
+    '<b class="num">'+fmt(t.n)+"</b> indexed filing"+(t.n===1?"":"s")];
+  if(t.n) meta.push(esc(splitText(t)));
+  const tags=[];
+  if(Object.values(L).some(v=>v.length)) tags.push('<span class="tg">Strongest versions</span>');
+  if(a.va_title) tags.push('<span class="tg rt-'+esc(a.response_type||"")+'">'+esc(a.va_title)+"</span>");
+  if(unans(a)[0]) tags.push('<span class="tg rt-none">'+esc(unansText(a))+"</span>");
+  return '<a class="entry acard'+(t.n?"":" zero")+'" data-pos="'+pos+'" href="#argument/'+encodeURIComponent(a.code)+'">'+
+    '<span class="ehead"><span class="stripe"></span><span class="emain">'+
+      '<span class="org">'+markAll(shortLabel(a),qtoks(qs.arguments))+"</span>"+
+      '<span class="erow">'+meta.join("<span class='bull'></span>")+"</span>"+
+      (tags.length?'<span class="runs"><span class="run" data-f="arg">'+tags.join("")+"</span></span>":"")+
+      (lead?'<span class="excerpt"><span class="exlab">Strongest version:</span> '+esc(lead.version)+"</span>":"")+
+    "</span>"+
+    '<span class="easide"><svg class="chev side" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span></a>';
+}
+const plural=(n,w)=>fmt(n)+" "+w+(n===1?"":"s");
+function unitRow(code,n,m){
+  const a=ARG[code]; if(!a) return "";
+  return '<a class="trow" href="#argument/'+encodeURIComponent(code)+'"><span class="tc">'+esc(code)+'</span><span class="tl">'+esc(shortLabel(a))+
+    (a.va_title&&!isGapCode(code)?' <span class="tg rt-'+esc(a.response_type||"")+'">'+esc(a.va_title)+"</span>":"")+
+    '</span><span class="tn">'+plural(n,"claim")+" · "+plural(m,"filing")+"</span></a>";
+}
+function topicsUnder(a){
+  const rows=TOPICS.map(t=>[t,t.units.find(u=>u.code===a.code)]).filter(x=>x[1]).sort((x,y)=>y[1].claims-x[1].claims);
+  if(!rows.length) return "";
+  return '<details class="tund"><summary><span class="tw" aria-hidden="true">&#9656;</span><span>'+plural(rows.length,"topic argument")+
+    " commenters made "+(isGapCode(a.code)?"here":"under this passage")+"</span></summary>"+
+    rows.map(x=>'<a class="trow" href="#topic/'+encodeURIComponent(x[0].code)+'"><span class="tc">'+esc(x[0].code)+
+      '</span><span class="tl">'+esc(x[0].label)+'</span><span class="tn">'+plural(x[1].claims,"claim")+" · "+plural(x[1].filings,"filing")+"</span></a>").join("")+
+    "</details>";
+}
+function renderTopicPage(){
+  const t=TOPIC[argCode], back='<a class="back" href="#arguments">&larr; All arguments</a>';
+  if(!t){
+    el("count").innerHTML="";
+    el("results").innerHTML=back+'<div class="empty" style="margin-top:1rem">There is no topic argument with the code &ldquo;'+esc(argCode)+"&rdquo;.</div>";
+    return;
+  }
+  const toks=qtoks(qs.topic), F=TFAM[t.family]||{}, byDoc=new Map();
+  t.claims.forEach(c=>{ if(!BYID[c[0]]) return; if(!byDoc.has(c[0])) byDoc.set(c[0],[]); byDoc.get(c[0]).push(c); });
+  const docs=[...byDoc.keys()].filter(id=>!toks.length||toks.every(k=>(nameOf(BYID[id])+" "+byDoc.get(id).map(c=>c[1]).join(" ")).toLowerCase().includes(k)));
+  el("count").innerHTML='<span class="num">'+fmt(docs.length)+"</span> <span>of "+fmt(byDoc.size)+" filings</span>";
+  const inn=t.units.filter(u=>!isGapCode(u.code)), out=t.units.filter(u=>isGapCode(u.code));
+  let html=back+'<div class="ahead"><span class="cap">Topic › '+esc(F.title||t.family)+"</span>"+
+    '<h2><span class="hc">'+esc(t.code)+"</span>"+esc(t.label)+"</h2>"+
+    '<p class="tdef">'+esc(t.definition)+"</p>"+
+    '<div class="asum"><span><b>'+fmt(byDoc.size)+"</b> indexed filing"+(byDoc.size===1?" makes":"s make")+" this argument, in <b>"+
+      fmt(t.claims.length)+"</b> claim"+(t.claims.length===1?"":"s")+"</span><span>"+
+      (t.side==="Support"?"Supports the rule":t.side==="Request"?"A request to IRS":"Opposes the rule")+"</span></div></div>"+
+    '<section class="tunits"><h3 class="colh">Where IRS&rsquo;s response takes this up</h3>'+
+      (inn.length?inn.map(u=>unitRow(u.code,u.claims,u.filings)).join(""):
+        '<p class="ixnote">No passage of IRS&rsquo;s response describes any claim made under this topic argument.</p>')+
+      (out.length?'<h4 class="colsub tsub">Not addressed in the final rule</h4>'+out.map(u=>unitRow(u.code,u.claims,u.filings)).join(""):"")+
+    '</section><h3 class="colh">The filings and their claims</h3>';
+  html+=docs.length?docs.slice(0,shown).map(id=>{const r=BYID[id];
+    return '<article class="card tcard"><div class="chead"><h3><button type="button" class="orgbtn" data-open="'+esc(id)+'">'+
+      markAll(nameOf(r),toks)+"</button></h3>"+badge(r)+"</div>"+
+      byDoc.get(id).map(c=>'<blockquote class="q">&ldquo;'+markAll(c[1],toks)+'&rdquo;</blockquote><div class="tqto"><span>Matched to</span>'+
+        c[2].map(code=>'<a href="#argument/'+encodeURIComponent(code)+'"'+(isGapCode(code)?' class="gap"':"")+' title="'+esc(ARG[code]?shortLabel(ARG[code]):"")+'">'+
+          esc(code)+"</a>").join("")+"</div>").join("")+"</article>";}).join(""):
+    '<div class="empty">No filing under this topic argument matches the search.</div>';
+  if(docs.length>shown) html+='<button type="button" class="more2" id="topmore">Show '+Math.min(PAGE,docs.length-shown)+" more of "+fmt(docs.length-shown)+" remaining</button>";
+  el("results").innerHTML=html;
+  const mb=el("topmore"); if(mb) mb.onclick=()=>{shown+=PAGE;render();};
+}
+function renderArgIndex(){
+  const {st,by}=argStats(), q=qs.arguments;
+  const vaCodes=new Set(); DOCS.forEach(r=>(r.va_responds||[]).forEach(v=>vaCodes.add(v.code)));
+  const list=ORDER.filter(a=>argMatches(a,q)&&(secPick==="all"||secOf(a)===secPick||"h:"+a.heading_id===secPick||(secPick==="UNANS"&&unans(a)[0]>0)));
+  el("count").innerHTML='<span class="num">'+fmt(list.length)+"</span> <span>of "+fmt(ORDER.length)+" arguments</span>";
+  const chip=(v,lab)=>'<button type="button" class="secchip" data-sec="'+esc(v)+'" aria-pressed="'+(secPick===v)+'">'+esc(lab)+"</button>";
+  let html='<div class="ixtop"><div class="mode" role="group" aria-label="Sort arguments">'+
+    '<button type="button" data-sort="outline" aria-pressed="'+(sortMode==="outline")+'">Outline order</button>'+
+    '<button type="button" data-sort="most" aria-pressed="'+(sortMode==="most")+'">Most raised</button></div>'+
+    '<div class="secchips" role="group" aria-label="Section">'+chip("all","All")+
+      [...new Set(ORDER.map(secOf))].map(c=>chip(c,c==="GAP"?"Not addressed":c)).join("")+"</div></div>"+filterNote()+gapNotice();
+  if(!list.length){
+    el("results").innerHTML=html+'<div class="empty" style="margin-top:1rem">No argument matches.</div>';
+    return;
+  }
+  if(sortMode==="most"){
+    html+=list.slice().sort((a,b)=>st[b.code].n-st[a.code].n||ORDIX[a.code]-ORDIX[b.code]).map(a=>argCard(a,st[a.code],vaCodes)).join("");
+  }else{
+    SECTIONS.forEach(s=>{
+      const rows=list.filter(a=>a.section===s.code); if(!rows.length) return;
+      html+='<div class="secdiv'+(s.code==="GAP"?" gap":"")+'"><span>'+esc(s.code==="GAP"?"Other arguments":secName(s.code))+
+        "</span> · "+esc(s.code==="GAP"?"Not in IRS’s response outline":s.title)+"</div>"+
+        (s.code==="GAP"?'<div class="gapnote">'+gapIntro()+"</div>":"")+
+        rows.map(a=>argCard(a,st[a.code],vaCodes)).join("");
+    });
+  }
+  el("results").innerHTML=html;
+}
+
+/* ---------- view: one argument ---------- */
+function vaPanel(a){
+  if(a.section==="GAP"||!a.in_outline){
+    return '<section class="vapanel gap" aria-label="IRS’s response">'+
+      "<p>No passage of IRS&rsquo;s response to comments describes this argument. That describes the structure of IRS&rsquo;s response; "+"it does not show whether IRS considered it. The final rule does not describe the comments that supported the proposal.</p>"+(META.va_not_addressed_note?"<p>For context, IRS&rsquo;s response notes that it does not address &ldquo;"+esc(META.va_not_addressed_note)+"&rdquo;. This browser does not judge whether this argument falls in that category.</p>":"")+"</section>";
+  }
+  const paras=(Array.isArray(a.va_text)?a.va_text:[]).map(x=>String(x||"").trim()).filter(Boolean);
+  const desc=(Array.isArray(a.described_text)?a.described_text:[]).map(x=>String(x||"").trim()).filter(Boolean);
+  const P=x=>"<p>"+esc(x)+"</p>";
+  const head=paras.slice(0,3), rest=paras.slice(3);
+  return '<section class="vapanel" aria-label="IRS’s response">'+
+    (a.va_title?'<p class="rtype rt-'+esc(a.response_type||"")+'">'+esc(a.va_title)+"</p>":"")+
+    (unans(a)[0]?'<p class="rtnote rt-none">'+esc(unansText(a))+'<span>: IRS&rsquo;s answer does not address '+unans(a)[0]+" of the "+unans(a)[1]+" versions of this argument shown below.</span></p>":"")+
+    (desc.length?'<div class="vdesc"><span class="cap">How IRS describes the argument'+
+      (a.described_page?" · 91 FR "+esc(a.described_page):"")+"</span>"+desc.map(P).join("")+"</div>"+
+      '<span class="cap">IRS&rsquo;s answer</span>':"")+
+    (paras.length?head.map(P).join(""):"<p>No answer to this argument was found anywhere in IRS&rsquo;s final rule.</p>")+
+    (rest.length?'<div id="varest"'+(vaOpen?"":" hidden")+">"+rest.map(P).join("")+"</div>"+
+      '<button type="button" class="vamore" id="vamore" aria-expanded="'+vaOpen+'" aria-controls="varest">'+
+      (vaOpen?"Show less":"Show full response ("+rest.length+" more paragraph"+(rest.length===1?"":"s")+")")+"</button>":"")+
+    "</section>";
+}
+function qcard(r,code){
+  const pos=isCls(r)?posClass(r.position):"", quote=r.argument_quotes&&r.argument_quotes[code], va=vaResp(r,code);
+  return '<article class="entry" data-pos="'+esc(pos)+'" data-open="'+esc(r.id)+'">'+
+    '<div class="ehead"><span class="stripe"></span><span class="emain">'+
+      '<button type="button" class="orgbtn" data-open="'+esc(r.id)+'">'+markAll(nameOf(r),qtoks(qs.argument))+"</button>"+
+      '<span class="erow">'+metaRow(r)+"</span>"+
+      (quote?'<p class="excerpt">&ldquo;'+markAll(quote,qtoks(qs.argument))+"&rdquo;</p>":"")+
+      (va?'<p class="excerpt"><span class="exlab">IRS responds:</span> '+esc(va.sentence)+"</p>":"")+
+    "</span>"+
+    '<span class="easide">'+badge(r)+'<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></div></article>';
+}
+function qcardOld(r,code){
+  const quote=r.argument_quotes&&r.argument_quotes[code];
+  const toks=qtoks(qs.argument);
+  return '<article class="card qcard" data-open="'+esc(r.id)+'"><div class="chead"><h3>'+
+    '<button type="button" class="orgbtn" data-open="'+esc(r.id)+'">'+markAll(nameOf(r),toks)+"</button></h3>"+badge(r)+"</div>"+
+    '<div class="meta erow">'+metaRow(r)+"</div>"+
+    (quote?'<blockquote class="q">&ldquo;'+markAll(quote,toks)+"&rdquo;</blockquote>":
+      (vaResp(r,code)?"":'<p class="noq">No quotation was recorded for this argument on this filing.</p>'))+
+    (vaResp(r,code)?'<div class="vaon"><span class="vatag">IRS responds to this comment</span><p>&ldquo;'+
+      esc(vaResp(r,code).sentence)+"&rdquo;</p></div>":"")+
+    "</article>";
+}
+const STRONGEST_DEF="How the strongest versions are chosen. Up to eight filings per side are shortlisted from those raising this argument, favouring filings with legal analysis, published citations or data. Each is scored 0 to 2 on four criteria: Support (cites specific law, data or research), Specificity (tied to the rule's provisions, the Internal Revenue Code or PRWORA, or specific taxpayers, credits or filing situations), Engagement (answers the reasoning IRS gives in its response; counted double) and Completeness (premise, reasoning and consequence followed through), for a total out of 10. Filings scoring 8 or more that make this argument are grouped into distinct versions: different legal theories, factual grounds, groups harmed or flaws found in IRS's reasoning. The versions are then ranked by direct comparison: which is hardest for IRS's response to set aside. Who filed and whether the argument is correct are not scored. For arguments outside IRS's response outline there is no IRS passage to engage, so Engagement is not scored: the total is the other three criteria, out of 6, and a version needs 5 or more. Selections are made by an AI-assisted review and have not yet been reviewed by a person.";
+const ALLOPEN=new Set();   // argument pages whose "all filings" list the reader has opened
+const STRONGEST_BTN='<button class="def" type="button" data-t="Strongest" data-d="'+esc(STRONGEST_DEF)+'">Strongest</button>';
+const SIDE_HEAD={Oppose:"Opposing the rule",Support:"Supporting the rule"};
+function leadCard(l,n){
+  const r=BYID[l.lead]; if(!r) return "";
+  const also=(l.also||[]).filter(d=>BYID[d]);
+  return '<article class="lead" data-open="'+esc(l.lead)+'">'+
+    '<span class="lrank" aria-hidden="true">'+n+"</span><div class=\"lbody\">"+
+    (l.version?'<span class="lver">'+esc(l.version)+"</span>":"")+
+    '<blockquote class="q">&ldquo;'+esc(l.excerpt)+"&rdquo;</blockquote>"+
+    '<div class="lwho"><button type="button" class="orgbtn" data-open="'+esc(l.lead)+'">'+esc(nameOf(r))+"</button>"+badge(r)+
+      "</div>"+
+    (also.length?'<div class="lalso">Also argued by '+also.map(d=>'<button type="button" class="linkish" data-open="'+esc(d)+'">'+
+      esc(nameOf(BYID[d]))+"</button>").join(", ")+"</div>":"")+
+    '<div class="lva'+(l.va_answers?"":" none")+'"><span class="cap">IRS&rsquo;s answer</span>'+
+      (l.va_answers&&l.va_quote?'<p>&ldquo;'+esc(l.va_quote)+"&rdquo;</p>":
+        "<p>IRS&rsquo;s response does not answer this version.</p>")+
+      (l.va_note?'<p class="lvn"><span class="lvl">Assessment:</span>'+esc(l.va_note)+"</p>":"")+"</div></div></article>";
+}
+function leadsHTML(a){
+  const L=a.leads||{}, sides=["Oppose","Support"].filter(s=>(L[s]||[]).length);
+  if(!sides.length) return '<section class="leads"><h3 class="colh">'+STRONGEST_BTN+' versions</h3>'+
+    '<p class="noleads">'+(!(a.filings||0)?"No indexed filing raises this argument.":(a.filings||0)<2?"Only one filing raises this argument, so there are no versions to compare. It is listed below.":
+     (a.list_only?"This code lists separate points that no passage of the response describes. It is not one argument, so no strongest version is selected. Every filing is listed below.":a.leads_run?"No filing&rsquo;s version of this argument met the bar for selection. Every filing that raises it is listed below.":a.leads_judged?"Strongest versions have not been selected for this argument yet. Every filing that raises it is listed below.":"Fewer than two filings on one side raise this argument, so there are no versions to compare. Every filing that raises it is listed below."))+'</p></section>';
+  return '<section class="leads"><h3 class="colh">'+STRONGEST_BTN+' versions</h3>'+
+    sides.map(s=>'<div class="lside"><h4>'+esc(SIDE_HEAD[s])+"</h4>"+L[s].map((l,i)=>leadCard(l,i+1)).join("")+"</div>").join("")+"</section>";
+}
+function renderArgPage(){
+  const a=ARG[argCode];
+  if(!a){
+    el("count").innerHTML="";
+    el("results").innerHTML='<a class="back" href="#arguments">&larr; All arguments</a>'+
+      '<div class="empty" style="margin-top:1rem">There is no argument with the code &ldquo;'+esc(argCode)+"&rdquo;.</div>";
+    return [];
+  }
+  const all=DOCS.filter(r=>raises(r,a.code));
+  const rows=DOCS.filter(r=>raises(r,a.code)&&textPass(r,qs.argument,a.code));
+  const t=tally(rows), S=SECT[a.section];
+  el("count").innerHTML='<span class="num">'+fmt(rows.length)+"</span> <span>of "+fmt(all.length)+" filings</span>";
+  let html='<a class="back" href="#arguments">&larr; All arguments</a>'+
+    '<div class="ahead"><span class="cap">'+esc(a.section==="GAP"?secName("GAP"):
+      secName(a.section)+(S?" › "+S.title:""))+"</span>"+
+    '<h2><span class="hc">'+esc(a.code)+"</span>"+esc(shortLabel(a))+"</h2>"+
+    '<div class="asum"><span><b>'+fmt(rows.length)+"</b> indexed filing"+(rows.length===1?" raises":"s raise")+" this argument"+
+      (rows.length!==all.length?" and match the search ("+fmt(all.length)+" in all)":"")+"</span>"+
+      (rows.length?'<span class="sbw" title="'+esc(splitText(t)+" · "+kindText(t))+'">'+splitBar(t,rows.length,splitText(t)+" · "+kindText(t))+"</span>":"")+"</div></div>"+
+    '<div class="argtop">'+leadsHTML(a)+'<div class="vacol"><h3 class="colh">IRS&rsquo;s response</h3>'+
+      '<h4 class="colsub">Final rule · '+(a.in_outline&&a.va_page?'<a href="'+esc(META.final_rule_url+"#page-"+a.va_page)+'" target="_blank" rel="noopener">91 FR '+
+        esc(a.va_page)+"</a>":(a.in_outline?"no answer found":"argument not described"))+"</h4>"+vaPanel(a)+"</div></div>";
+  const hasLeads=Object.values(a.leads||{}).some(v=>v.length);
+  const open=!hasLeads||!!qs.argument||ALLOPEN.has(a.code);
+  html+=topicsUnder(a);
+  const page=rows.slice(0,shown);
+  html+='<details class="allf" data-a="'+esc(a.code)+'"'+(open?" open":"")+'><summary><span class="tw" aria-hidden="true">&#9656;</span>'+
+    "<span>All "+fmt(rows.length)+" indexed filing"+(rows.length===1?"":"s")+" raising this argument</span></summary>"+
+    filterNote()+'<div class="fhd">'+LEGEND+"</div>"+
+    (page.length?page.map(r=>qcard(r,a.code)).join(""):
+      '<div class="empty">'+(all.length?"No filing raising this argument matches the search.":
+        "No classified filing raises this argument.")+"</div>")+
+    (rows.length>shown?'<button type="button" class="more2" id="argmore">Show '+Math.min(PAGE,rows.length-shown)+
+      " more of "+fmt(rows.length-shown)+" remaining</button>":"")+"</details>";
+  el("results").innerHTML=html;
+  const mb=el("argmore"); if(mb) mb.onclick=()=>{shown+=PAGE;render();};
+  document.querySelectorAll(".lead blockquote.q").forEach(q=>{
+    if(q.scrollHeight>q.clientHeight+4){
+      const b=document.createElement("button"); b.type="button"; b.className="qmore"; b.textContent="Show full excerpt";
+      b.setAttribute("aria-expanded","false");
+      b.onclick=e=>{e.stopPropagation(); const o=q.classList.toggle("open");
+        b.textContent=o?"Show less":"Show full excerpt"; b.setAttribute("aria-expanded",String(o));};
+      q.after(b);
+    }});
+  return rows;
+}
+
+/* ---------- render ---------- */
+const PLACEHOLDER={comments:"Search organization names and comment text",
+  arguments:"Filter arguments by label or code…",argument:"Search these filings and their quotations…",
+  topic:"Search these filings and their quotations…"};
+function render(){
+  document.querySelectorAll(".viewsw button").forEach(b=>
+    b.setAttribute("aria-pressed",(b.dataset.v==="comments")===(view==="comments")?"true":"false"));
+  const inp=el("q"); inp.placeholder=PLACEHOLDER[view];
+  if(document.activeElement!==inp) inp.value=qs[view];
+  const rail=view==="comments", nav=view==="arguments"&&NAV.length>0;
+  el("cols").classList.toggle("norail",!rail&&!nav); el("cols").classList.toggle("navrail",nav);
+  el("rail").hidden=!rail; el("argnav").hidden=!nav; el("chips").hidden=!rail;
+  if(nav) paintArgNav();
+  if(rail) document.querySelectorAll("#rail details.fct").forEach(paintFacet);
+  buildChips();
+  if(view==="comments") renderComments();
+  else if(view==="arguments") renderArgIndex();
+  else if(view==="topic") renderTopicPage();
+  else renderArgPage();
+}
+
+/* ---------- routing ---------- */
+function parseHash(){
+  let h=location.hash.slice(1);
+  try{h=decodeURIComponent(h);}catch(e){}
+  if(h==="arguments") return {view:"arguments"};
+  if(h.startsWith("argument/")) return {view:"argument",code:h.slice(9)};
+  if(h.startsWith("topic/")) return {view:"topic",code:h.slice(6)};
+  return {view:"comments"};
+}
+function route(){
+  if(location.hash==="#method"){openMethod();return;}
+  closeDoc(false);
+  const r=parseHash(), changed=r.view!==view||r.code!==argCode;
+  view=r.view; argCode=r.code||null;
+  if(changed){shown=PAGE; vaOpen=false;}
+  el("q").value=qs[view];
+  render();
+  fullTextIfNeeded();
+  if(changed){
+    const y=el("cols").getBoundingClientRect().top+window.scrollY-stickyH()-8;
+    if(window.scrollY>y) window.scrollTo(0,Math.max(0,y));
+  }
+}
+function stickyH(){
+  return getComputedStyle(el("tools")).position==="sticky"?el("tools").offsetHeight:0;
+}
+window.addEventListener("hashchange",route);
+
+/* ---------- document pop-up ---------- */
+const textCache={};          // id -> Promise<{comment_box,text,is_ocr,truncated}|null>
+let docSeq=0, docId=null, lastFocus=null;
+function fetchText(id){
+  if(!textCache[id]) textCache[id]=fetch("data/text/"+encodeURIComponent(id)+".json",{cache:"no-cache"})
+    .then(r=>r.ok?r.json():null).catch(()=>null);
+  return textCache[id];
+}
+function tagGroup(k,list,label){
+  if(!list.length) return "";
+  return '<div class="dsec" data-f="'+FCOL[k]+'"><h4>'+esc(label||LABEL[k])+'</h4><div class="taglist">'+
+    list.map(v=>'<span class="tg">'+esc(dispVal(k,v))+"</span>").join("")+"</div></div>";
+}
+function openDoc(id){
+  const r=BYID[id]; if(!r) return;
+  const seq=++docSeq; docId=id;
+  if(!el("doc").hasAttribute("open")) lastFocus=document.activeElement;
+  const hl=view==="topic"&&TOPIC[argCode]?TOPIC[argCode].claims.filter(c=>c[0]===id).map(c=>c[1]):view==="argument"&&argCode&&r.argument_quotes?[r.argument_quotes[argCode]]:qtoks(qs[view==="comments"?"comments":"none"]);
+  let h='<button type="button" class="docx" id="docx">Close</button>'+
+    '<span class="cap">Document '+esc(r.id)+"</span>"+
+    '<h2 id="doctitle">'+esc(nameOf(r))+"</h2>"+
+    '<div class="erow">'+metaRow(r)+"</div>"+badge(r);
+  if(isCls(r)){
+    if(r.position_quote) h+='<div class="dsec" data-f="pos"><h4>Position</h4><blockquote class="q">&ldquo;'+
+      esc(r.position_quote)+"&rdquo;</blockquote></div>";
+    const as=r.arguments||[];
+    if(as.length) h+='<div class="dsec" data-f="arg"><h4>Arguments</h4><div class="taglist">'+as.map(c=>
+      '<a class="tg" href="#argument/'+encodeURIComponent(c)+'" title="'+esc(argName(c))+'">'+
+      esc(ARG[c]?shortLabel(ARG[c]):c)+"</a>").join("")+"</div></div>";
+    h+='<div class="groups">'+tagGroup("sub",vals(r,"sub"),subLabel(r))+
+      tagGroup("ev",vals(r,"ev"))+tagGroup("attr",vals(r,"attr"))+"</div>";
+    OPENQ.delete(r.id);                       // quotes start hidden every time the card opens
+    h+='<div class="dquotes">'+quoteToggle(r)+"</div>";
+  }else{
+    h+='<p class="dnote">'+esc(r.status==="pending"?"Classification pending: this filing carries no labels yet.":
+      "Not yet classified: this filing carries no labels.")+"</p>";
+  }
+  h+='<div class="actions" style="margin-top:1rem"><a class="btn primary" href="'+esc(r.url)+
+    '" target="_blank" rel="noopener">View on regulations.gov</a></div>'+
+    '<div class="dsec"><h4>Comment box</h4><div class="cbox" id="dcbox">'+(r.comment?markAll(r.comment,hl):"<i>Empty</i>")+"</div></div>"+
+    '<div class="dsec"><h4>Attachment text</h4><div id="dnotes"></div><div class="body-text" id="dtext">Loading&hellip;</div></div>';
+  el("docbox").innerHTML=h;
+  el("doc").setAttribute("open",""); document.body.classList.add("noscroll");
+  el("doc").scrollTop=0; el("docx").focus();
+  fetchText(id).then(d=>{
+    if(seq!==docSeq||docId!==id) return;      // a newer document was opened meanwhile
+    const tx=el("dtext"); if(!tx) return;
+    if(!d){tx.textContent="The text of this filing could not be loaded."; return;}
+    if(d.comment_box&&d.comment_box.length>(r.comment||"").length) el("dcbox").innerHTML=markAll(d.comment_box,hl);
+    const notes=[];
+    if(d.is_ocr) notes.push("This text was produced by OCR and may contain recognition errors.");
+    if(d.truncated) notes.push("This text is truncated. Open the filing on regulations.gov for the full document.");
+    el("dnotes").innerHTML=notes.map(n=>'<p class="dnote">'+esc(n)+"</p>").join("");
+    if(!d.text){tx.textContent=r.has_attachment?"No text was extracted from the attachment.":"This filing has no attachment."; return;}
+    tx.innerHTML=markAll(d.text,hl);
+    const m=tx.querySelector("mark"); if(m) tx.scrollTop=Math.max(0,m.offsetTop-tx.offsetTop-60);
+  });
+}
+function closeDoc(restore){
+  if(!el("doc").hasAttribute("open")) return;
+  docSeq++; docId=null;
+  el("doc").removeAttribute("open"); document.body.classList.remove("noscroll");
+  if(restore!==false&&lastFocus&&document.contains(lastFocus)) lastFocus.focus();
+}
+el("doc").addEventListener("click",e=>{
+  if(e.target.closest('a[href^="#"]')){closeDoc(false);return;}   // same-page link: hashchange may not fire
+  if(e.target.id==="doc"||e.target.id==="docx") closeDoc();
+});
+
+/* ---------- wiring ---------- */
+document.addEventListener("click",e=>{
+  const tg=e.target.closest(".qtog");
+  if(tg){
+    const id=tg.dataset.q, list=document.getElementById(tg.getAttribute("aria-controls"));
+    const open=tg.getAttribute("aria-expanded")!=="true", n=list?list.querySelectorAll("li").length:0;
+    open?OPENQ.add(id):OPENQ.delete(id);
+    tg.setAttribute("aria-expanded",String(open));
+    tg.setAttribute("aria-label",(open?"Hide":"Show")+" argument quotes ("+n+")");
+    if(list) list.hidden=!open;
+    return;
+  }
+  if(e.target.closest(".doc")||e.target.closest("a")) return;
+  if(e.target.closest(".qlist")) return;
+  const o=e.target.closest("[data-open]"); if(!o) return;
+  if(String(window.getSelection&&window.getSelection())) return;   // let people select text
+  openDoc(o.dataset.open);
+});
+el("results").addEventListener("click",e=>{
+  const sc=e.target.closest("[data-sec]");
+  if(sc){secPick=sc.dataset.sec; render(); return;}
+  const s=e.target.closest("[data-sort]");
+  if(s){sortMode=s.dataset.sort; render(); return;}
+  if(e.target.closest("#vamore")){vaOpen=!vaOpen; render();}
+});
+document.querySelectorAll(".viewsw button").forEach(b=>b.addEventListener("click",()=>{
+  location.hash=b.dataset.v==="comments"?"#comments":"#arguments";
+}));
+let tmr;
+el("q").addEventListener("input",e=>{
+  qs[view]=e.target.value.trim().toLowerCase(); shown=PAGE;
+  clearTimeout(tmr); tmr=setTimeout(()=>{render(); fullTextIfNeeded();},120);
+});
+el("clearall").addEventListener("click",()=>{
+  if(view==="comments") for(const k in sel) delete sel[k];
+  qs[view]=""; el("q").value=""; shown=PAGE; render();});
+/* delegated, so definitions drawn after load (e.g. on argument pages) work too */
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".def"); if(!b) return;
+  e.stopPropagation();
+  el("poptitle").textContent=b.dataset.t; el("popbody").textContent=b.dataset.d;
+  el("pop").setAttribute("open","");},true);
+const closePop=()=>el("pop").removeAttribute("open");
+el("pop").addEventListener("click",e=>{if(e.target.id==="pop")closePop();});
+el("popclose").addEventListener("click",closePop);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closePop();closeDoc();}});
+
+/* ---------- CSV of whatever is on screen ---------- */
+function csvCell(v){
+  let s=Array.isArray(v)?v.join("; "):String(v==null?"":v);
+  if(/^[=+\-@\t\r]/.test(s)) s="'"+s;           // keep spreadsheets from evaluating it
+  return '"'+s.replace(/"/g,'""')+'"';
+}
+function exportCSV(){
+  let head, rows, name;
+  const recCols=["Document ID","URL","Commenter","Organization","Title","Date","Commenter type","Commenter sub-type","Status",
+    "Position","Sent by (family size)","Evidence offered","Commenter attributes","Arguments"];
+  /* names only for organizations; individuals appear as "Individual commenter" */
+  const org=r=>r.kind==="Organization";
+  const recRow=r=>[r.id,r.url,nameOf(r),org(r)?r.org:"",org(r)?r.title:"",r.date,r.kind,r.subtype||"",r.status,r.position||"",
+    r.family_size||"",r.evidence||[],r.attributes||[],r.arguments||[]];
+  if(view==="comments"){
+    head=recCols.concat(["Comment (first 600 characters)"]);
+    rows=DOCS.filter(r=>facetPass(r,null)&&textPass(r,qs.comments)).map(r=>recRow(r).concat([r.comment]));
+    name="comments";
+  }else if(view==="argument"&&ARG[argCode]){
+    head=recCols.concat(["Quotation for "+argCode]);
+    rows=DOCS.filter(r=>raises(r,argCode)&&facetPass(r,null)&&textPass(r,qs.argument,argCode))
+      .map(r=>recRow(r).concat([r.argument_quotes?r.argument_quotes[argCode]:""]));
+    name="argument_"+argCode;
+  }else if(view==="topic"&&TOPIC[argCode]){
+    const t=TOPIC[argCode], toks=qtoks(qs.topic);
+    head=["Document ID","URL","Commenter","Position","Claim (quotation)","Matched to"];
+    rows=t.claims.filter(c=>BYID[c[0]]&&(!toks.length||toks.every(k=>(nameOf(BYID[c[0]])+" "+c[1]).toLowerCase().includes(k))))
+      .map(c=>{const r=BYID[c[0]]; return [r.id,r.url,nameOf(r),r.position||"",c[1],c[2]];});
+    name="topic_"+argCode;
+  }else{
+    const {st}=argStats();
+    head=["Code","Argument","Family","Described by IRS","IRS response","Filings","Oppose","Mixed","Neutral or technical",
+      "Support","Organization","Individual"];
+    rows=ORDER.filter(a=>argMatches(a,qs.arguments)).map(a=>{const t=st[a.code];
+      return [a.code,shortLabel(a),a.section,a.in_outline?"yes":"no",a.va_title||"",t.n,t.pos.Oppose,t.pos.Mixed,
+        t.pos.Neutral,t.pos.Support,t.kind.Organization,t.kind.Individual];});
+    name="arguments";
+  }
+  const filt=[];
+  if(view==="comments") for(const k in sel) if(sel[k].size) filt.push(LABEL[k]+" = "+[...sel[k]].map(v=>dispVal(k,v)).join(" OR "));
+  if(qs[view]) filt.push("Search = "+qs[view]);
+  const pre=[["AI-assisted classifications; human-level audit not yet complete. Counts are filings, not people."],
+    ["Filters: "+(filt.join("; ")||"none")]];
+  const body=pre.concat([head],rows).map(r=>r.map(csvCell).join(",")).join("\r\n");
+  const url=URL.createObjectURL(new Blob(["﻿"+body],{type:"text/csv;charset=utf-8"}));
+  const a=document.createElement("a"); a.href=url;
+  a.download=(META.docket||"IRS-2026-1057")+"_"+name.replace(/[^A-Za-z0-9._-]/g,"_")+".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+el("csv").addEventListener("click",exportCSV);
+
+/* the sticky banner and toolbar change height as they wrap; the rail sits under both */
+function measure(){
+  document.documentElement.style.setProperty("--proto-h","0px");
+  document.documentElement.style.setProperty("--tools-h",el("tools").offsetHeight+"px");
+}
+if(window.ResizeObserver){const ro=new ResizeObserver(measure); ro.observe(el("tools"));}
+window.addEventListener("resize",measure);
+
+/* ---------- methodology panel ---------- */
+function openMethod(){
+  const w=el("methodwrap"); w.open=true; w.querySelectorAll("details.sub").forEach(d=>d.open=true);
+  el("method").scrollIntoView();
+}
+document.querySelectorAll('a[href="#method"]').forEach(a=>a.addEventListener("click",e=>{
+  e.preventDefault(); openMethod();}));
+
+/* ---------- boot ---------- */
+function setText(id,v){const n=el(id); if(n) n.textContent=v;}
+(async()=>{
+  try{
+    const [c,g,tp]=await Promise.all([fetch("data/comments.json",{cache:"no-cache"}).then(r=>r.json()),fetch("data/arguments.json",{cache:"no-cache"}).then(r=>r.json()),
+      fetch("data/topics.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null)]);
+    if(tp){TOPICS=tp.topics||[]; TOPICS.forEach(t=>TOPIC[t.code]=t); (tp.families||[]).forEach(f=>TFAM[f.code]=f);}
+    META=c; DOCS=c.records||[]; DOCS.forEach(r=>BYID[r.id]=r);
+    SECTIONS=g.sections||[]; SECTIONS.forEach(s=>SECT[s.code]=s);
+    ARGS=g.arguments||[]; ARGS.forEach((a,i)=>{ARG[a.code]=a; a._i=i;}); NAV=g.nav||[];
+    /* any code on a record that the outline file does not define still gets a row */
+    DOCS.forEach(r=>(r.arguments||[]).forEach(code=>{ if(!ARG[code]){
+      const a={code,label:code,section:"GAP",va_title:"",in_outline:false,va_page:null,va_text:[],_i:1e6};
+      ARG[code]=a; ARGS.push(a);} }));
+    if(!SECT.GAP){const s={code:"GAP",title:"Not in IRS’s response outline"};SECTIONS.push(s);SECT.GAP=s;}
+    SECTIONS.forEach(s=>{ if(!SECT_SHORT[s.code]) SECT_SHORT[s.code]=s.title; });
+    /* catalogue order: IRS's families in order; within one, the section-level
+       heading (e.g. "IV") first, then the file's own order */
+    ORDER=[];
+    SECTIONS.forEach(s=>ORDER.push(...ARGS.filter(a=>a.section===s.code)
+      .sort((a,b)=>(a.code===s.code?-1:0)-(b.code===s.code?-1:0)||a._i-b._i)));
+    ARGS.filter(a=>!SECT[a.section]).forEach(a=>{a.section="GAP";ORDER.push(a);});
+    ORDER.forEach((a,i)=>ORDIX[a.code]=i);
+
+    setText("f-count",fmt(META.count));
+    {const org=DOCS.filter(r=>r.kind==="Organization").length;
+     setText("f-org",fmt(org)); setText("f-ind",fmt(DOCS.length-org));
+     {const ind=DOCS.length-org;
+      [["seg-org",org],["seg-ind",ind]].forEach(([i,n])=>{const e=el(i); if(e) e.style.flex=String(Math.max(n,1))+" 1 0";});
+      const sp=el("ix-split"); if(sp) sp.setAttribute("aria-label",fmt(org)+" organizations and "+fmt(ind)+" individuals");}
+     setText("t-va",(META.totals||{}).received?fmt(META.totals.received):"\u2013");
+}
+    const T=META.totals||{};
+
+    document.querySelectorAll("#method [data-t]").forEach(e=>{const v=T[e.dataset.t]; if(typeof v==="number") e.textContent=fmt(v);});
+    setText("m-count",fmt(META.count)); setText("m-sub",(META.subtitle||"").toLowerCase());
+    setText("m-cls",fmt(META.classified)); setText("m-pend",fmt(META.pending)); setText("m-uncl",fmt(META.unclassified));
+    setText("m-built",META.built||""); setText("m-cite",META.final_rule_cite||"91 FR 85190");
+    if(/^https:\/\//.test(META.final_rule_url||"")) el("rulelink").href=META.final_rule_url;
+
+    buildRail(); measure();
+    view=null; route();
+  }catch(err){
+    el("results").innerHTML='<div class="empty">The data could not be loaded. Serve this folder over HTTP '+
+      "(for example <code>python3 -m http.server</code>) rather than opening the file directly.</div>";
+  }
+})();
+</script>
+</body>
+</html>
